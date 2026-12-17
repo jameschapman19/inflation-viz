@@ -483510,6 +483510,11 @@
     "y": 4.0
   },
   {
+    "unique_id": "GB.BOE.RATE",
+    "ds": "2026-12-16",
+    "y": 4.0
+  },
+  {
     "unique_id": "GB.BOE.BREAKEVEN10Y",
     "ds": "1985-01-02",
     "y": 7.4428
@@ -536528,5 +536533,10 @@
     "unique_id": "GB.BOE.BREAKEVEN10Y",
     "ds": "2026-12-14",
     "y": 3.0318
+  },
+  {
+    "unique_id": "GB.BOE.BREAKEVEN10Y",
+    "ds": "2026-12-15",
+    "y": 3.0306
   }
 ]
