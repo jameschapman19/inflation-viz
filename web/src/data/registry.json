@@ -223,7 +223,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Food and non-alcoholic beverages",
       "coicop": "01",
@@ -238,7 +238,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Alcoholic drinks, tobacco and narcotics",
       "coicop": "02",
@@ -253,7 +253,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Clothing and footwear",
       "coicop": "03",
@@ -268,7 +268,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Housing, water and fuels",
       "coicop": "04",
@@ -283,7 +283,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Furn, hh equipment and repair of the house",
       "coicop": "05",
@@ -298,7 +298,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Health",
       "coicop": "06",
@@ -313,7 +313,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Transport",
       "coicop": "07",
@@ -328,7 +328,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Communication",
       "coicop": "08",
@@ -343,7 +343,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chzz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recreation and culture",
       "coicop": "09",
@@ -358,7 +358,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Education",
       "coicop": "10",
@@ -373,7 +373,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hotels, cafes and restaurants",
       "coicop": "11",
@@ -388,7 +388,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Miscellaneous goods and services",
       "coicop": "12",
@@ -1474,7 +1474,7 @@
       "unit": "percent",
       "division_name": "Cigarettes",
       "coicop": "02.2.0.1",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.CP02.2.0.2",
@@ -1489,7 +1489,7 @@
       "unit": "percent",
       "division_name": "Cigars",
       "coicop": "02.2.0.2",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.CP02.2.0.3",
@@ -1504,7 +1504,7 @@
       "unit": "percent",
       "division_name": "Other tobacco products",
       "coicop": "02.2.0.3",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.CP03.1",
@@ -1699,7 +1699,7 @@
       "unit": "percent",
       "division_name": "Footwear for men",
       "coicop": "03.2.1.1",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.CP03.2.1.2",
@@ -1714,7 +1714,7 @@
       "unit": "percent",
       "division_name": "Footwear for women",
       "coicop": "03.2.1.2",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.CP03.2.1.3",
@@ -1729,7 +1729,7 @@
       "unit": "percent",
       "division_name": "Footwear for infants and children",
       "coicop": "03.2.1.3",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.CP04.1",
@@ -2164,7 +2164,7 @@
       "unit": "percent",
       "division_name": "Furnishing fabrics and curtains",
       "coicop": "05.2.0.1",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.CP05.2.0.2",
@@ -2179,7 +2179,7 @@
       "unit": "percent",
       "division_name": "Bed linen",
       "coicop": "05.2.0.2",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.CP05.2.0.3",
@@ -2194,7 +2194,7 @@
       "unit": "percent",
       "division_name": "Table linen and bathroom linen",
       "coicop": "05.2.0.3",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.CP05.3",
@@ -2224,7 +2224,7 @@
       "unit": "percent",
       "division_name": "Refrigerators, freezers and fridge freezers",
       "coicop": "05.3.1.1",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.1.2",
@@ -2239,7 +2239,7 @@
       "unit": "percent",
       "division_name": "Clothes washing machines, clothes drying machines and dish washing machines",
       "coicop": "05.3.1.2",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.1.3",
@@ -2254,7 +2254,7 @@
       "unit": "percent",
       "division_name": "Cookers",
       "coicop": "05.3.1.3",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.1.4",
@@ -2269,7 +2269,7 @@
       "unit": "percent",
       "division_name": "Heaters, air conditioners",
       "coicop": "05.3.1.4",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.1.5",
@@ -2284,7 +2284,7 @@
       "unit": "percent",
       "division_name": "Cleaning equipment",
       "coicop": "05.3.1.5",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.1/2",
@@ -2314,7 +2314,7 @@
       "unit": "percent",
       "division_name": "Coffee machines, tea makers and similar appliances",
       "coicop": "05.3.2.2",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.2.3",
@@ -2329,7 +2329,7 @@
       "unit": "percent",
       "division_name": "Irons",
       "coicop": "05.3.2.3",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.2.9",
@@ -2344,7 +2344,7 @@
       "unit": "percent",
       "division_name": "Other small electric household appliances",
       "coicop": "05.3.2.9",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.CP05.3.3",
@@ -2389,7 +2389,7 @@
       "unit": "percent",
       "division_name": "Glassware, crystal-ware, ceramic ware and chinaware",
       "coicop": "05.4.0.1",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.CP05.4.0.2",
@@ -2404,7 +2404,7 @@
       "unit": "percent",
       "division_name": "Cutlery, flatware and silverware",
       "coicop": "05.4.0.2",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.CP05.4.0.3",
@@ -2419,7 +2419,7 @@
       "unit": "percent",
       "division_name": "Non-electric kitchen utensils and articles",
       "coicop": "05.4.0.3",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.CP05.5",
@@ -2449,7 +2449,7 @@
       "unit": "percent",
       "division_name": "Motorized major tools and equipment",
       "coicop": "05.5.1.1",
-      "parent_coicop": "05.5.1"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.CP05.5.1.2",
@@ -2464,7 +2464,7 @@
       "unit": "percent",
       "division_name": "Repair, leasing and rental of major tools and equipment",
       "coicop": "05.5.1.2",
-      "parent_coicop": "05.5.1"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.CP05.5.2.1",
@@ -2479,7 +2479,7 @@
       "unit": "percent",
       "division_name": "Non-motorized small tools",
       "coicop": "05.5.2.1",
-      "parent_coicop": "05.5.2"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.CP05.5.2.2",
@@ -2494,7 +2494,7 @@
       "unit": "percent",
       "division_name": "Miscellaneous small tool accessories",
       "coicop": "05.5.2.2",
-      "parent_coicop": "05.5.2"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.CP05.6",
@@ -2644,7 +2644,7 @@
       "unit": "percent",
       "division_name": "Pregnancy tests and mechanical contraceptive devices",
       "coicop": "06.1.2.1",
-      "parent_coicop": "06.1.2"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.CP06.1.2.9",
@@ -2659,7 +2659,7 @@
       "unit": "percent",
       "division_name": "Other medical products n.e.c.",
       "coicop": "06.1.2.9",
-      "parent_coicop": "06.1.2"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.CP06.1.2/3",
@@ -2689,7 +2689,7 @@
       "unit": "percent",
       "division_name": "Corrective eye-glasses and contact lenses",
       "coicop": "06.1.3.1",
-      "parent_coicop": "06.1.3"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.CP06.2",
@@ -2794,7 +2794,7 @@
       "unit": "percent",
       "division_name": "Motor cycles",
       "coicop": "07.1.2.0",
-      "parent_coicop": "07.1.2"
+      "parent_coicop": "07.1.2/3"
     },
     {
       "unique_id": "GB.CP07.1.2/3",
@@ -2824,7 +2824,7 @@
       "unit": "percent",
       "division_name": "Bicycles",
       "coicop": "07.1.3.0",
-      "parent_coicop": "07.1.3"
+      "parent_coicop": "07.1.2/3"
     },
     {
       "unique_id": "GB.CP07.2",
@@ -3064,7 +3064,7 @@
       "unit": "percent",
       "division_name": "Passenger transport by bus and coach",
       "coicop": "07.3.2.1",
-      "parent_coicop": "07.3.2"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.CP07.3.2.2",
@@ -3079,7 +3079,7 @@
       "unit": "percent",
       "division_name": "Passenger transport by taxi and hired car with driver",
       "coicop": "07.3.2.2",
-      "parent_coicop": "07.3.2"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.CP07.3.3",
@@ -3124,7 +3124,7 @@
       "unit": "percent",
       "division_name": "Removal and storage services",
       "coicop": "07.3.6.2",
-      "parent_coicop": "07.3.6"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.CP08.1",
@@ -3169,7 +3169,7 @@
       "unit": "percent",
       "division_name": "Fixed telephone equipment",
       "coicop": "08.2.0.1",
-      "parent_coicop": "08.2.0"
+      "parent_coicop": "08.2"
     },
     {
       "unique_id": "GB.CP08.2.0.2",
@@ -3184,7 +3184,7 @@
       "unit": "percent",
       "division_name": "Mobile telephone equipment",
       "coicop": "08.2.0.2",
-      "parent_coicop": "08.2.0"
+      "parent_coicop": "08.2"
     },
     {
       "unique_id": "GB.CP08.3.0.1",
@@ -3199,7 +3199,7 @@
       "unit": "percent",
       "division_name": "Wired telephone services",
       "coicop": "08.3.0.1",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.CP08.3.0.2",
@@ -3214,7 +3214,7 @@
       "unit": "percent",
       "division_name": "Wireless telephone services",
       "coicop": "08.3.0.2",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.CP08.3.0.3",
@@ -3229,7 +3229,7 @@
       "unit": "percent",
       "division_name": "Internet access provision services",
       "coicop": "08.3.0.3",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.CP08.3.0.4",
@@ -3244,7 +3244,7 @@
       "unit": "percent",
       "division_name": "Bundled telecommunication services",
       "coicop": "08.3.0.4",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.CP09.1",
@@ -3514,7 +3514,7 @@
       "unit": "percent",
       "division_name": "Camper vans, caravans and trailers",
       "coicop": "09.2.1.1",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.CP09.2.1.3",
@@ -3529,7 +3529,7 @@
       "unit": "percent",
       "division_name": "Boats, outboard motors and fitting out of boats",
       "coicop": "09.2.1.3",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.CP09.2.1.5",
@@ -3544,7 +3544,7 @@
       "unit": "percent",
       "division_name": "Major items for games and sport",
       "coicop": "09.2.1.5",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.CP09.2.2.1",
@@ -3559,7 +3559,7 @@
       "unit": "percent",
       "division_name": "Musical instruments",
       "coicop": "09.2.2.1",
-      "parent_coicop": "09.2.2"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.CP09.2.3.0",
@@ -3574,7 +3574,7 @@
       "unit": "percent",
       "division_name": "Maintenance and repair of other major durables for recreation and culture",
       "coicop": "09.2.3.0",
-      "parent_coicop": "09.2.3"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.CP09.3",
@@ -3739,7 +3739,7 @@
       "unit": "percent",
       "division_name": "Purchase of pets",
       "coicop": "09.3.4.1",
-      "parent_coicop": "09.3.4"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.CP09.3.4.2",
@@ -3754,7 +3754,7 @@
       "unit": "percent",
       "division_name": "Products for pets",
       "coicop": "09.3.4.2",
-      "parent_coicop": "09.3.4"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.CP09.3.4/5",
@@ -3784,7 +3784,7 @@
       "unit": "percent",
       "division_name": "Veterinary and other services for pets",
       "coicop": "09.3.5.0",
-      "parent_coicop": "09.3.5"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.CP09.4",
@@ -4069,7 +4069,7 @@
       "unit": "percent",
       "division_name": "Miscellaneous printed matter",
       "coicop": "09.5.3.0",
-      "parent_coicop": "09.5.3"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.CP09.5.3/4",
@@ -4099,7 +4099,7 @@
       "unit": "percent",
       "division_name": "Paper products",
       "coicop": "09.5.4.1",
-      "parent_coicop": "09.5.4"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.CP09.5.4.9",
@@ -4114,7 +4114,7 @@
       "unit": "percent",
       "division_name": "Other stationery and drawing materials",
       "coicop": "09.5.4.9",
-      "parent_coicop": "09.5.4"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.CP09.6",
@@ -4264,7 +4264,7 @@
       "unit": "percent",
       "division_name": "Hotels, motels and similar accommodation services",
       "coicop": "11.2.0.1",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.CP11.2.0.2",
@@ -4279,7 +4279,7 @@
       "unit": "percent",
       "division_name": "Holiday centres, camping sites, youth hostels and similar accommodation services",
       "coicop": "11.2.0.2",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.CP11.2.0.3",
@@ -4294,7 +4294,7 @@
       "unit": "percent",
       "division_name": "Accommodation services of other establishments",
       "coicop": "11.2.0.3",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.CP12.1",
@@ -4384,7 +4384,7 @@
       "unit": "percent",
       "division_name": "Electric appliances for personal care",
       "coicop": "12.1.2.1",
-      "parent_coicop": "12.1.2"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.CP12.1.2/3",
@@ -4414,7 +4414,7 @@
       "unit": "percent",
       "division_name": "Non-electrical appliances",
       "coicop": "12.1.3.1",
-      "parent_coicop": "12.1.3"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.CP12.1.3.2",
@@ -4429,7 +4429,7 @@
       "unit": "percent",
       "division_name": "Articles for personal hygiene and wellness",
       "coicop": "12.1.3.2",
-      "parent_coicop": "12.1.3"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.CP12.3",
@@ -4594,7 +4594,7 @@
       "unit": "percent",
       "division_name": "Child care services",
       "coicop": "12.4.0.1",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.CP12.4.0.2",
@@ -4609,7 +4609,7 @@
       "unit": "percent",
       "division_name": "Retirement homes for elderly persons and residences for disabled persons",
       "coicop": "12.4.0.2",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.CP12.4.0.3",
@@ -4624,7 +4624,7 @@
       "unit": "percent",
       "division_name": "Services to maintain people in their private homes",
       "coicop": "12.4.0.3",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.CP12.5",
@@ -4804,7 +4804,7 @@
       "unit": "percent",
       "division_name": "Administrative fees",
       "coicop": "12.7.0.1",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.CP12.7.0.2",
@@ -4819,7 +4819,7 @@
       "unit": "percent",
       "division_name": "Legal services and accountancy",
       "coicop": "12.7.0.2",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.CP12.7.0.3",
@@ -4834,7 +4834,7 @@
       "unit": "percent",
       "division_name": "Funeral services",
       "coicop": "12.7.0.3",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.CP12.7.0.4",
@@ -4849,7 +4849,7 @@
       "unit": "percent",
       "division_name": "Other fees and services",
       "coicop": "12.7.0.4",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     }
   ],
   "subdivisionWeights": [
@@ -4862,7 +4862,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjux/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjux/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Food",
       "coicop": "01.1",
@@ -4877,7 +4877,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwb/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwb/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Bread and cereals",
       "coicop": "01.1.1",
@@ -4892,7 +4892,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83b/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83b/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Rice",
       "coicop": "01.1.1.1",
@@ -4907,7 +4907,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83c/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83c/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Flours and other cereals",
       "coicop": "01.1.1.2",
@@ -4922,7 +4922,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83h/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83h/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Bread",
       "coicop": "01.1.1.3",
@@ -4937,7 +4937,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83s/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83s/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other bakery products",
       "coicop": "01.1.1.4",
@@ -4952,7 +4952,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83t/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l83t/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pizza and quiche",
       "coicop": "01.1.1.5",
@@ -4967,7 +4967,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l844/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l844/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pasta products and couscous",
       "coicop": "01.1.1.6",
@@ -4982,7 +4982,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l846/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l846/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Breakfast cereals and other cereal products",
       "coicop": "01.1.1.7/8",
@@ -4997,7 +4997,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwc/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwc/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Meat",
       "coicop": "01.1.2",
@@ -5012,7 +5012,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l848/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l848/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Beef and veal",
       "coicop": "01.1.2.1",
@@ -5027,7 +5027,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l849/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l849/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pork",
       "coicop": "01.1.2.2",
@@ -5042,7 +5042,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84a/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84a/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Lamb and goat",
       "coicop": "01.1.2.3",
@@ -5057,7 +5057,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84b/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84b/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Poultry",
       "coicop": "01.1.2.4",
@@ -5072,7 +5072,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84c/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84c/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Edible offal",
       "coicop": "01.1.2.6",
@@ -5087,7 +5087,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84d/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84d/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Dried, salted or smoked meat",
       "coicop": "01.1.2.7",
@@ -5102,7 +5102,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84e/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84e/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other meat preparations",
       "coicop": "01.1.2.8",
@@ -5117,7 +5117,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fish",
       "coicop": "01.1.3",
@@ -5132,7 +5132,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84f/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84f/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fresh or chilled fish",
       "coicop": "01.1.3.1",
@@ -5147,7 +5147,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84g/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84g/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Frozen seafood",
       "coicop": "01.1.3.4",
@@ -5162,7 +5162,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84h/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84h/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other preserved processed fish and seafood-based prep",
       "coicop": "01.1.3.6",
@@ -5177,7 +5177,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwe/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwe/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Milk, cheese and eggs",
       "coicop": "01.1.4",
@@ -5192,7 +5192,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84i/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84i/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Whole milk",
       "coicop": "01.1.4.1",
@@ -5207,7 +5207,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84j/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84j/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Low fat milk",
       "coicop": "01.1.4.2",
@@ -5222,7 +5222,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84l/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84l/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Yoghurt",
       "coicop": "01.1.4.4",
@@ -5237,7 +5237,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84m/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84m/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cheese and curd",
       "coicop": "01.1.4.5",
@@ -5252,7 +5252,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84n/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84n/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other milk products",
       "coicop": "01.1.4.6",
@@ -5267,7 +5267,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84o/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84o/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Eggs",
       "coicop": "01.1.4.7",
@@ -5282,7 +5282,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Oils and fats",
       "coicop": "01.1.5",
@@ -5297,7 +5297,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84p/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84p/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Butter",
       "coicop": "01.1.5.1",
@@ -5312,7 +5312,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84u/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84u/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Margarine and other vegetable fats",
       "coicop": "01.1.5.2",
@@ -5327,7 +5327,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84v/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84v/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Olive oil",
       "coicop": "01.1.5.3",
@@ -5342,7 +5342,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwg/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwg/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fruit",
       "coicop": "01.1.6",
@@ -5357,7 +5357,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84w/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84w/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fresh or chilled fruit",
       "coicop": "01.1.6.1",
@@ -5372,7 +5372,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84x/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l84x/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Dried fruit and nuts",
       "coicop": "01.1.6.3",
@@ -5387,7 +5387,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l852/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l852/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Preserved fruit and fruit-based products",
       "coicop": "01.1.6.4",
@@ -5402,7 +5402,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwh/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwh/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Vegetables including potatoes and tubers",
       "coicop": "01.1.7",
@@ -5417,7 +5417,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l853/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l853/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fresh or chilled vegetables other than potatoes and other tubers",
       "coicop": "01.1.7.1",
@@ -5432,7 +5432,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l856/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l856/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Frozen vegetables other than potatoes and other tubers",
       "coicop": "01.1.7.2",
@@ -5447,7 +5447,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l857/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l857/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Dried vegetables, other preserved or processed vegetables",
       "coicop": "01.1.7.3",
@@ -5462,7 +5462,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l858/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l858/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Potatoes",
       "coicop": "01.1.7.4",
@@ -5477,7 +5477,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l859/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l859/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Crisps",
       "coicop": "01.1.7.5",
@@ -5492,7 +5492,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85a/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85a/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other tubers and products of tuber vegetables",
       "coicop": "01.1.7.6",
@@ -5507,7 +5507,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwi/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwi/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Sugar, jam, honey, syrups, chocolate and confectionery",
       "coicop": "01.1.8",
@@ -5522,7 +5522,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85b/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85b/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Sugar",
       "coicop": "01.1.8.1",
@@ -5537,7 +5537,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85c/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85c/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Jams, marmalades and honey",
       "coicop": "01.1.8.2",
@@ -5552,7 +5552,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85d/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85d/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Chocolate",
       "coicop": "01.1.8.3",
@@ -5567,7 +5567,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85e/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85e/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Confectionery products",
       "coicop": "01.1.8.4",
@@ -5582,7 +5582,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85f/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85f/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Edible ices and ice cream",
       "coicop": "01.1.8.5",
@@ -5597,7 +5597,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Food products (nec)",
       "coicop": "01.1.9",
@@ -5612,7 +5612,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85g/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85g/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Sauces, condiments, salt, spices and culinary herbs",
       "coicop": "01.1.9.1/2",
@@ -5627,7 +5627,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85h/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85h/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Ready-made meals",
       "coicop": "01.1.9.4",
@@ -5642,7 +5642,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85i/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85i/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other food products n.e.c.",
       "coicop": "01.1.9.9",
@@ -5657,7 +5657,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Non-alcoholic beverages",
       "coicop": "01.2",
@@ -5672,7 +5672,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Coffee, tea, cocoa",
       "coicop": "01.2.1",
@@ -5687,7 +5687,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85j/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85j/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Coffee",
       "coicop": "01.2.1.1",
@@ -5702,7 +5702,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85k/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85k/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Tea",
       "coicop": "01.2.1.2",
@@ -5717,7 +5717,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85l/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85l/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cocoa and powdered chocolate",
       "coicop": "01.2.1.3",
@@ -5732,7 +5732,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Mineral waters, soft drinks and juices",
       "coicop": "01.2.2",
@@ -5747,7 +5747,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85m/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85m/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Mineral or spring waters",
       "coicop": "01.2.2.1",
@@ -5762,7 +5762,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85n/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85n/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Soft drinks",
       "coicop": "01.2.2.2",
@@ -5777,7 +5777,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85o/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85o/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fruit and vegetable juices",
       "coicop": "01.2.2.3",
@@ -5792,7 +5792,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjuz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Alcoholic beverages",
       "coicop": "02.1",
@@ -5807,7 +5807,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwm/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwm/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Spirits",
       "coicop": "02.1.1",
@@ -5822,7 +5822,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwn/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwn/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Wine",
       "coicop": "02.1.2",
@@ -5837,7 +5837,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85q/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85q/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Wine from grapes",
       "coicop": "02.1.2.1",
@@ -5852,7 +5852,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85r/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85r/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Wine from other fruits",
       "coicop": "02.1.2.2",
@@ -5867,7 +5867,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85s/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85s/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fortified wines",
       "coicop": "02.1.2.3",
@@ -5882,7 +5882,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Beer",
       "coicop": "02.1.3",
@@ -5897,7 +5897,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85t/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85t/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Lager beer",
       "coicop": "02.1.3.1",
@@ -5912,7 +5912,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85y/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85y/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other alcoholic beer",
       "coicop": "02.1.3.2",
@@ -5927,7 +5927,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Tobacco",
       "coicop": "02.2",
@@ -5942,11 +5942,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85z/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l85z/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cigarettes",
       "coicop": "02.2.0.1",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.SW02.2.0.2",
@@ -5957,11 +5957,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l862/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l862/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cigars",
       "coicop": "02.2.0.2",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.SW02.2.0.3",
@@ -5972,11 +5972,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l863/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l863/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other tobacco products",
       "coicop": "02.2.0.3",
-      "parent_coicop": "02.2.0"
+      "parent_coicop": "02.2"
     },
     {
       "unique_id": "GB.SW03.1",
@@ -5987,7 +5987,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjva/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjva/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Clothing",
       "coicop": "03.1",
@@ -6002,7 +6002,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garments",
       "coicop": "03.1.2",
@@ -6017,7 +6017,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l866/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l866/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garments for men",
       "coicop": "03.1.2.1",
@@ -6032,7 +6032,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l867/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l867/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garments for women",
       "coicop": "03.1.2.2",
@@ -6047,7 +6047,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86a/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86a/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garments for infants (0-2 yrs) and children (3-13 yrs)",
       "coicop": "03.1.2.3",
@@ -6062,7 +6062,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjws/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjws/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other articles of clothing and clothing accessories",
       "coicop": "03.1.3",
@@ -6077,7 +6077,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86b/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86b/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other articles of clothing",
       "coicop": "03.1.3.1",
@@ -6092,7 +6092,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86g/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86g/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Clothing accessories",
       "coicop": "03.1.3.2",
@@ -6107,7 +6107,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cleaning, repair and hire of clothing",
       "coicop": "03.1.4",
@@ -6122,7 +6122,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86h/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86h/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cleaning of clothing",
       "coicop": "03.1.4.1",
@@ -6137,7 +6137,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86k/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86k/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Repair and hire of clothing",
       "coicop": "03.1.4.2",
@@ -6152,7 +6152,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvb/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvb/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Footwear including repairs",
       "coicop": "03.2",
@@ -6167,11 +6167,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86l/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86l/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Footwear for men",
       "coicop": "03.2.1.1",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.SW03.2.1.2",
@@ -6182,11 +6182,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86o/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86o/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Footwear for women",
       "coicop": "03.2.1.2",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.SW03.2.1.3",
@@ -6197,11 +6197,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86p/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l86p/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Footwear for infants and children",
       "coicop": "03.2.1.3",
-      "parent_coicop": "03.2.1"
+      "parent_coicop": "03.2"
     },
     {
       "unique_id": "GB.SW04.1",
@@ -6212,7 +6212,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvc/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvc/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Actual rents for housing",
       "coicop": "04.1",
@@ -6227,7 +6227,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Regular maintenance and repair of the dwelling",
       "coicop": "04.3",
@@ -6242,7 +6242,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Materials for maintenance and repair",
       "coicop": "04.3.1",
@@ -6257,7 +6257,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services for maintenance and repair",
       "coicop": "04.3.2",
@@ -6272,7 +6272,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89o/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89o/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services of plumbers",
       "coicop": "04.3.2.1",
@@ -6287,7 +6287,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89p/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89p/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services of electricians",
       "coicop": "04.3.2.2",
@@ -6302,7 +6302,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89q/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89q/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services of painters",
       "coicop": "04.3.2.4",
@@ -6317,7 +6317,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89r/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89r/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services of carpenters",
       "coicop": "04.3.2.5",
@@ -6332,7 +6332,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjve/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjve/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Water supply and misc. services for the dwelling",
       "coicop": "04.4",
@@ -6347,7 +6347,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjww/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjww/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Water supply",
       "coicop": "04.4.1",
@@ -6362,7 +6362,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Sewerage collection",
       "coicop": "04.4.3",
@@ -6377,7 +6377,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Electricity, gas and other fuels",
       "coicop": "04.5",
@@ -6392,7 +6392,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxa/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxa/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Electricity",
       "coicop": "04.5.1",
@@ -6407,7 +6407,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxb/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxb/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Gas",
       "coicop": "04.5.2",
@@ -6422,7 +6422,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89x/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89x/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Natural gas and town gas",
       "coicop": "04.5.2.1",
@@ -6437,7 +6437,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89y/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l89y/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Liquefied hydrocarbons (butane, propane etc)",
       "coicop": "04.5.2.2",
@@ -6452,7 +6452,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxc/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxc/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Liquid fuels",
       "coicop": "04.5.3",
@@ -6467,7 +6467,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Solid fuels",
       "coicop": "04.5.4",
@@ -6482,7 +6482,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvg/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvg/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Furniture, furnishings and carpets",
       "coicop": "05.1",
@@ -6497,7 +6497,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Furniture and furnishings",
       "coicop": "05.1.1",
@@ -6512,7 +6512,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a3/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a3/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Household furniture",
       "coicop": "05.1.1.1",
@@ -6527,7 +6527,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a4/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a4/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garden furniture",
       "coicop": "05.1.1.2",
@@ -6542,7 +6542,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a7/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a7/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Lighting equipment",
       "coicop": "05.1.1.3",
@@ -6557,7 +6557,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a8/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a8/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other furniture and furnishings",
       "coicop": "05.1.1.9",
@@ -6572,7 +6572,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxg/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxg/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Carpets and other floor coverings",
       "coicop": "05.1.2",
@@ -6587,7 +6587,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a9/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8a9/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Carpets and rugs",
       "coicop": "05.1.2.1",
@@ -6602,7 +6602,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ac/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ac/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other floor coverings",
       "coicop": "05.1.2.2",
@@ -6617,7 +6617,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvh/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvh/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Household textiles",
       "coicop": "05.2",
@@ -6632,11 +6632,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ad/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ad/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Furnishing fabrics and curtains",
       "coicop": "05.2.0.1",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.SW05.2.0.2",
@@ -6647,11 +6647,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ae/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ae/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Bed linen",
       "coicop": "05.2.0.2",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.SW05.2.0.3",
@@ -6662,11 +6662,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8af/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8af/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Table linen and bathroom linen",
       "coicop": "05.2.0.3",
-      "parent_coicop": "05.2.0"
+      "parent_coicop": "05.2"
     },
     {
       "unique_id": "GB.SW05.3",
@@ -6677,7 +6677,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvi/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvi/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Major household appliances including fittings and repairs",
       "coicop": "05.3",
@@ -6692,11 +6692,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ag/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ag/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Refrigerators, freezers and fridge freezers",
       "coicop": "05.3.1.1",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.1.2",
@@ -6707,11 +6707,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ah/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ah/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Clothes washing machines, clothes drying machines and dish washing machines",
       "coicop": "05.3.1.2",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.1.3",
@@ -6722,11 +6722,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ai/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ai/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cookers",
       "coicop": "05.3.1.3",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.1.4",
@@ -6737,11 +6737,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Heaters, air conditioners",
       "coicop": "05.3.1.4",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.1.5",
@@ -6752,11 +6752,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ak/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ak/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cleaning equipment",
       "coicop": "05.3.1.5",
-      "parent_coicop": "05.3.1"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.1/2",
@@ -6767,7 +6767,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxi/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxi/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Major appliances and small electric goods",
       "coicop": "05.3.1/2",
@@ -6782,11 +6782,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8al/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8al/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Coffee machines, tea makers and similar appliances",
       "coicop": "05.3.2.2",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.2.3",
@@ -6797,11 +6797,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8an/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8an/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Irons",
       "coicop": "05.3.2.3",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.2.9",
@@ -6812,11 +6812,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ao/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ao/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other small electric household appliances",
       "coicop": "05.3.2.9",
-      "parent_coicop": "05.3.2"
+      "parent_coicop": "05.3.1/2"
     },
     {
       "unique_id": "GB.SW05.3.3",
@@ -6827,7 +6827,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Repair of household appliances",
       "coicop": "05.3.3",
@@ -6842,7 +6842,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Glassware, tableware and household utensils",
       "coicop": "05.4",
@@ -6857,11 +6857,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Glassware, crystal-ware, ceramic ware and chinaware",
       "coicop": "05.4.0.1",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.SW05.4.0.2",
@@ -6872,11 +6872,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ar/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ar/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cutlery, flatware and silverware",
       "coicop": "05.4.0.2",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.SW05.4.0.3",
@@ -6887,11 +6887,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8as/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8as/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Non-electric kitchen utensils and articles",
       "coicop": "05.4.0.3",
-      "parent_coicop": "05.4.0"
+      "parent_coicop": "05.4"
     },
     {
       "unique_id": "GB.SW05.5",
@@ -6902,7 +6902,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Tools and equipment for house and garden",
       "coicop": "05.5",
@@ -6917,11 +6917,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8av/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8av/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Motorized major tools and equipment",
       "coicop": "05.5.1.1",
-      "parent_coicop": "05.5.1"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.SW05.5.1.2",
@@ -6932,11 +6932,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8aw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Repair, leasing and rental of major tools and equipment",
       "coicop": "05.5.1.2",
-      "parent_coicop": "05.5.1"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.SW05.5.2.1",
@@ -6947,11 +6947,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ax/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ax/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Non-motorized small tools",
       "coicop": "05.5.2.1",
-      "parent_coicop": "05.5.2"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.SW05.5.2.2",
@@ -6962,11 +6962,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ay/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ay/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Miscellaneous small tool accessories",
       "coicop": "05.5.2.2",
-      "parent_coicop": "05.5.2"
+      "parent_coicop": "05.5"
     },
     {
       "unique_id": "GB.SW05.6",
@@ -6977,7 +6977,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Goods and services for routine household maintenance",
       "coicop": "05.6",
@@ -6992,7 +6992,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Non-durable household goods",
       "coicop": "05.6.1",
@@ -7007,7 +7007,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8az/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8az/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cleaning and maintenance products",
       "coicop": "05.6.1.1",
@@ -7022,7 +7022,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b2/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b2/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other non-durable small household articles",
       "coicop": "05.6.1.2",
@@ -7037,7 +7037,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Domestic services and household services",
       "coicop": "05.6.2",
@@ -7052,7 +7052,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b3/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b3/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Domestic services by paid staff",
       "coicop": "05.6.2.1",
@@ -7067,7 +7067,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b4/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b4/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other domestic services and household services",
       "coicop": "05.6.2.9",
@@ -7082,7 +7082,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/jkwo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/jkwo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Medical products appliances and equipment",
       "coicop": "06.1",
@@ -7097,7 +7097,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjya/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjya/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pharmaceutical products",
       "coicop": "06.1.1",
@@ -7112,11 +7112,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b8/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b8/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pregnancy tests and mechanical contraceptive devices",
       "coicop": "06.1.2.1",
-      "parent_coicop": "06.1.2"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.SW06.1.2.9",
@@ -7127,11 +7127,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b9/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8b9/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other medical products n.e.c.",
       "coicop": "06.1.2.9",
-      "parent_coicop": "06.1.2"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.SW06.1.2/3",
@@ -7142,7 +7142,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyh/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyh/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other medical and therapeutic equipment",
       "coicop": "06.1.2/3",
@@ -7157,11 +7157,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ba/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ba/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Corrective eye-glasses and contact lenses",
       "coicop": "06.1.3.1",
-      "parent_coicop": "06.1.3"
+      "parent_coicop": "06.1.2/3"
     },
     {
       "unique_id": "GB.SW06.2",
@@ -7172,7 +7172,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Out-patient services:",
       "coicop": "06.2",
@@ -7187,7 +7187,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Medical services and paramedical services:",
       "coicop": "06.2.1/3",
@@ -7202,7 +7202,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Dental services:",
       "coicop": "06.2.2",
@@ -7217,7 +7217,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvm/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvm/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hospital services",
       "coicop": "06.3",
@@ -7232,7 +7232,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvm/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvm/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Purchase of vehicles",
       "coicop": "07.1",
@@ -7247,7 +7247,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "A : new cars",
       "coicop": "07.1.1",
@@ -7262,11 +7262,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Motor cycles",
       "coicop": "07.1.2.0",
-      "parent_coicop": "07.1.2"
+      "parent_coicop": "07.1.2/3"
     },
     {
       "unique_id": "GB.SW07.1.2/3",
@@ -7277,7 +7277,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Motorcycles and bicycles",
       "coicop": "07.1.2/3",
@@ -7292,11 +7292,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bg/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bg/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Bicycles",
       "coicop": "07.1.3.0",
-      "parent_coicop": "07.1.3"
+      "parent_coicop": "07.1.2/3"
     },
     {
       "unique_id": "GB.SW07.2",
@@ -7307,7 +7307,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvn/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvn/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Operation of personal transport equipment",
       "coicop": "07.2",
@@ -7322,7 +7322,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Spare parts and accessories",
       "coicop": "07.2.1",
@@ -7337,7 +7337,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bh/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bh/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Tyres",
       "coicop": "07.2.1.1",
@@ -7352,7 +7352,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bi/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bi/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Spare parts for personal transport equipment",
       "coicop": "07.2.1.2",
@@ -7367,7 +7367,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fuels and lubricants",
       "coicop": "07.2.2",
@@ -7382,7 +7382,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Diesel",
       "coicop": "07.2.2.1",
@@ -7397,7 +7397,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Petrol",
       "coicop": "07.2.2.2",
@@ -7412,7 +7412,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Lubricants",
       "coicop": "07.2.2.4",
@@ -7427,7 +7427,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Maintenance and repairs",
       "coicop": "07.2.3",
@@ -7442,7 +7442,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other services for personal transport equipment",
       "coicop": "07.2.4",
@@ -7457,7 +7457,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hire of garages, parking spaces and personal transport equipment",
       "coicop": "07.2.4.1",
@@ -7472,7 +7472,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Toll facilities and parking meters",
       "coicop": "07.2.4.2",
@@ -7487,7 +7487,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Driving lessons, test licences and road worthiness test",
       "coicop": "07.2.4.3",
@@ -7502,7 +7502,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Transport services",
       "coicop": "07.3",
@@ -7517,7 +7517,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by railway",
       "coicop": "07.3.1",
@@ -7532,7 +7532,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8br/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8br/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by train",
       "coicop": "07.3.1.1",
@@ -7547,7 +7547,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by underground and tram",
       "coicop": "07.3.1.2",
@@ -7562,11 +7562,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by bus and coach",
       "coicop": "07.3.2.1",
-      "parent_coicop": "07.3.2"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.SW07.3.2.2",
@@ -7577,11 +7577,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by taxi and hired car with driver",
       "coicop": "07.3.2.2",
-      "parent_coicop": "07.3.2"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.SW07.3.2/6",
@@ -7592,7 +7592,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by road and other transport serv",
       "coicop": "07.3.2/6",
@@ -7607,7 +7607,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by air",
       "coicop": "07.3.3",
@@ -7622,7 +7622,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjxx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Passenger transport by sea and inland waterway",
       "coicop": "07.3.4",
@@ -7637,11 +7637,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8bx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Removal and storage services",
       "coicop": "07.3.6.2",
-      "parent_coicop": "07.3.6"
+      "parent_coicop": "07.3.2/6"
     },
     {
       "unique_id": "GB.SW08.1",
@@ -7652,7 +7652,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Postal services",
       "coicop": "08.1",
@@ -7667,11 +7667,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c2/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c2/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fixed telephone equipment",
       "coicop": "08.2.0.1",
-      "parent_coicop": "08.2.0"
+      "parent_coicop": "08.2"
     },
     {
       "unique_id": "GB.SW08.2.0.2",
@@ -7682,11 +7682,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c3/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c3/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Mobile telephone equipment",
       "coicop": "08.2.0.2",
-      "parent_coicop": "08.2.0"
+      "parent_coicop": "08.2"
     },
     {
       "unique_id": "GB.SW08.2/3",
@@ -7697,7 +7697,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyb/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyb/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Telephone and telefax equipment and services",
       "coicop": "08.2/3",
@@ -7712,11 +7712,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c4/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c4/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Wired telephone services",
       "coicop": "08.3.0.1",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.SW08.3.0.2",
@@ -7727,11 +7727,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c7/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c7/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Wireless telephone services",
       "coicop": "08.3.0.2",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.SW08.3.0.3",
@@ -7742,11 +7742,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c8/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c8/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Internet access provision services",
       "coicop": "08.3.0.3",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.SW08.3.0.4",
@@ -7757,11 +7757,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c9/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8c9/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Bundled telecommunication services",
       "coicop": "08.3.0.4",
-      "parent_coicop": "08.3.0"
+      "parent_coicop": "08.2/3"
     },
     {
       "unique_id": "GB.SW09.1",
@@ -7772,7 +7772,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Audio-visual equipment and related products",
       "coicop": "09.1",
@@ -7787,7 +7787,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyc/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyc/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Reception and reproduction of sound and pictures",
       "coicop": "09.1.1",
@@ -7802,7 +7802,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ca/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ca/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Equipment for the reception, recording and reproduction of sound",
       "coicop": "09.1.1.1",
@@ -7817,7 +7817,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Equipment for the reception, recording and reproduction of sound and vision",
       "coicop": "09.1.1.2",
@@ -7832,7 +7832,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ce/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ce/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Portable sound and vision devices",
       "coicop": "09.1.1.3",
@@ -7847,7 +7847,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other equipment for the reception, recording and reproduction of sound and picture",
       "coicop": "09.1.1.9",
@@ -7862,7 +7862,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Photographic, cinematographic and optical equipment",
       "coicop": "09.1.2",
@@ -7877,7 +7877,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjye/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjye/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Information processing equipment",
       "coicop": "09.1.3",
@@ -7892,7 +7892,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ch/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ch/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Personal computers",
       "coicop": "09.1.3.1",
@@ -7907,7 +7907,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ci/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ci/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Accessories for information processing equipment",
       "coicop": "09.1.3.2",
@@ -7922,7 +7922,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Software",
       "coicop": "09.1.3.3",
@@ -7937,7 +7937,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recording media",
       "coicop": "09.1.4",
@@ -7952,7 +7952,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ck/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ck/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pre-recorded recording media",
       "coicop": "09.1.4.1",
@@ -7967,7 +7967,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Unrecorded recording media",
       "coicop": "09.1.4.2",
@@ -7982,7 +7982,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cm/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cm/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other recording media",
       "coicop": "09.1.4.9",
@@ -7997,7 +7997,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyg/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyg/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Repair of audio-visual equipment and related products",
       "coicop": "09.1.5",
@@ -8012,7 +8012,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other major durables for recreation and culture",
       "coicop": "09.2",
@@ -8027,11 +8027,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8co/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8co/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Camper vans, caravans and trailers",
       "coicop": "09.2.1.1",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.SW09.2.1.3",
@@ -8042,11 +8042,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Boats, outboard motors and fitting out of boats",
       "coicop": "09.2.1.3",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.SW09.2.1.5",
@@ -8057,11 +8057,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Major items for games and sport",
       "coicop": "09.2.1.5",
-      "parent_coicop": "09.2.1"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.SW09.2.1/2/3",
@@ -8072,7 +8072,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvn/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvn/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Major durables for in/outdoor recreation and their maintenance",
       "coicop": "09.2.1/2/3",
@@ -8087,11 +8087,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Musical instruments",
       "coicop": "09.2.2.1",
-      "parent_coicop": "09.2.2"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.SW09.2.3.0",
@@ -8102,11 +8102,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Maintenance and repair of other major durables for recreation and culture",
       "coicop": "09.2.3.0",
-      "parent_coicop": "09.2.3"
+      "parent_coicop": "09.2.1/2/3"
     },
     {
       "unique_id": "GB.SW09.3",
@@ -8117,7 +8117,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other recreational items and equipment gardens and pets",
       "coicop": "09.3",
@@ -8132,7 +8132,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Games toys and hobbies",
       "coicop": "09.3.1",
@@ -8147,7 +8147,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ct/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ct/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Games and hobbies",
       "coicop": "09.3.1.1",
@@ -8162,7 +8162,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Toys and celebration articles",
       "coicop": "09.3.1.2",
@@ -8177,7 +8177,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Equipment for sport camping and open-air recreation",
       "coicop": "09.3.2",
@@ -8192,7 +8192,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Equipment for sport",
       "coicop": "09.3.2.1",
@@ -8207,7 +8207,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Equipment for camping and open-air recreation",
       "coicop": "09.3.2.2",
@@ -8222,7 +8222,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyi/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyi/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garden plants and flowers",
       "coicop": "09.3.3",
@@ -8237,7 +8237,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Garden products",
       "coicop": "09.3.3.1",
@@ -8252,7 +8252,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Plants and flowers",
       "coicop": "09.3.3.2",
@@ -8267,11 +8267,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8cz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Purchase of pets",
       "coicop": "09.3.4.1",
-      "parent_coicop": "09.3.4"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.SW09.3.4.2",
@@ -8282,11 +8282,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d2/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d2/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Products for pets",
       "coicop": "09.3.4.2",
-      "parent_coicop": "09.3.4"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.SW09.3.4/5",
@@ -8297,7 +8297,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pets, related products and services",
       "coicop": "09.3.4/5",
@@ -8312,11 +8312,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d3/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d3/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Veterinary and other services for pets",
       "coicop": "09.3.5.0",
-      "parent_coicop": "09.3.5"
+      "parent_coicop": "09.3.4/5"
     },
     {
       "unique_id": "GB.SW09.4",
@@ -8327,7 +8327,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recreational and cultural services",
       "coicop": "09.4",
@@ -8342,7 +8342,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvr/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvr/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recreational and sporting services",
       "coicop": "09.4.1",
@@ -8357,7 +8357,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d4/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d4/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recreational and sporting services - attendance",
       "coicop": "09.4.1.1",
@@ -8372,7 +8372,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d5/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d5/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Recreational and sporting services - participation",
       "coicop": "09.4.1.2",
@@ -8387,7 +8387,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvs/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvs/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cultural services",
       "coicop": "09.4.2",
@@ -8402,7 +8402,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d6/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d6/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Cinemas, theatres, concerts",
       "coicop": "09.4.2.1",
@@ -8417,7 +8417,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d7/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d7/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Museums, libraries, zoological gardens",
       "coicop": "09.4.2.2",
@@ -8432,7 +8432,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d8/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d8/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Television and radio licence fees, subscriptions",
       "coicop": "09.4.2.3",
@@ -8447,7 +8447,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d9/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8d9/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hire of equipment and accessories for culture",
       "coicop": "09.4.2.4",
@@ -8462,7 +8462,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8da/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8da/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Photographic services",
       "coicop": "09.4.2.5",
@@ -8477,7 +8477,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Books, newspapers and stationery",
       "coicop": "09.5",
@@ -8492,7 +8492,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Books",
       "coicop": "09.5.1",
@@ -8507,7 +8507,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8db/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8db/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fiction books",
       "coicop": "09.5.1.1",
@@ -8522,7 +8522,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dc/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dc/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other non-fiction books",
       "coicop": "09.5.1.3",
@@ -8537,7 +8537,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dd/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dd/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Binding services and e-book downloads",
       "coicop": "09.5.1.4",
@@ -8552,7 +8552,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Newspapers and periodicals",
       "coicop": "09.5.2",
@@ -8567,7 +8567,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8de/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8de/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Newspapers",
       "coicop": "09.5.2.1",
@@ -8582,7 +8582,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Magazines and periodicals",
       "coicop": "09.5.2.2",
@@ -8597,11 +8597,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dn/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dn/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Miscellaneous printed matter",
       "coicop": "09.5.3.0",
-      "parent_coicop": "09.5.3"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.SW09.5.3/4",
@@ -8612,7 +8612,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Misc. printed matter stationery and drawing materials",
       "coicop": "09.5.3/4",
@@ -8627,11 +8627,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8do/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8do/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Paper products",
       "coicop": "09.5.4.1",
-      "parent_coicop": "09.5.4"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.SW09.5.4.9",
@@ -8642,11 +8642,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other stationery and drawing materials",
       "coicop": "09.5.4.9",
-      "parent_coicop": "09.5.4"
+      "parent_coicop": "09.5.3/4"
     },
     {
       "unique_id": "GB.SW09.6",
@@ -8657,7 +8657,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Package holiday",
       "coicop": "09.6",
@@ -8672,7 +8672,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dt/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8dt/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Pre-primary, primary and secondary education (incl not definable by level)",
       "coicop": "10.1/2/5",
@@ -8687,7 +8687,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8lf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8lf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Tertiary education",
       "coicop": "10.4",
@@ -8702,7 +8702,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvu/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvu/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Catering",
       "coicop": "11.1",
@@ -8717,7 +8717,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyl/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyl/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Restaurants and cafes",
       "coicop": "11.1.1",
@@ -8732,7 +8732,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ll/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ll/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Restaurants, cafes and dancing establishments",
       "coicop": "11.1.1.1",
@@ -8747,7 +8747,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8lm/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8lm/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fast food and take away food services",
       "coicop": "11.1.1.2",
@@ -8762,7 +8762,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjym/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjym/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Canteens",
       "coicop": "11.1.2",
@@ -8777,7 +8777,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvv/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvv/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Accommodation services",
       "coicop": "11.2",
@@ -8792,11 +8792,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8u9/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8u9/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hotels, motels and similar accommodation services",
       "coicop": "11.2.0.1",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.SW11.2.0.2",
@@ -8807,11 +8807,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ud/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ud/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Holiday centres, camping sites, youth hostels and similar accommodation services",
       "coicop": "11.2.0.2",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.SW11.2.0.3",
@@ -8822,11 +8822,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ue/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ue/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Accommodation services of other establishments",
       "coicop": "11.2.0.3",
-      "parent_coicop": "11.2.0"
+      "parent_coicop": "11.2"
     },
     {
       "unique_id": "GB.SW12.1",
@@ -8837,7 +8837,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Personal care",
       "coicop": "12.1",
@@ -8852,7 +8852,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyn/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyn/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hairdressing salons and personal grooming establishments",
       "coicop": "12.1.1",
@@ -8867,7 +8867,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uf/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uf/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hairdressing for men and children",
       "coicop": "12.1.1.1",
@@ -8882,7 +8882,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ug/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ug/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Hairdressing for women",
       "coicop": "12.1.1.2",
@@ -8897,7 +8897,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uh/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uh/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Personal grooming treatments",
       "coicop": "12.1.1.3",
@@ -8912,11 +8912,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ui/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ui/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Electric appliances for personal care",
       "coicop": "12.1.2.1",
-      "parent_coicop": "12.1.2"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.SW12.1.2/3",
@@ -8927,7 +8927,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Appliances and products for personal care",
       "coicop": "12.1.2/3",
@@ -8942,11 +8942,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uj/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uj/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Non-electrical appliances",
       "coicop": "12.1.3.1",
-      "parent_coicop": "12.1.3"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.SW12.1.3.2",
@@ -8957,11 +8957,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Articles for personal hygiene and wellness",
       "coicop": "12.1.3.2",
-      "parent_coicop": "12.1.3"
+      "parent_coicop": "12.1.2/3"
     },
     {
       "unique_id": "GB.SW12.3",
@@ -8972,7 +8972,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvx/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvx/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Personal effects n.e.c.",
       "coicop": "12.3",
@@ -8987,7 +8987,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Jewellery clocks and watches",
       "coicop": "12.3.1",
@@ -9002,7 +9002,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ul/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ul/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Jewellery",
       "coicop": "12.3.1.1",
@@ -9017,7 +9017,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8um/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8um/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Clocks and watches",
       "coicop": "12.3.1.2",
@@ -9032,7 +9032,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8un/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8un/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Repair of jewellery, clocks and watches",
       "coicop": "12.3.1.3",
@@ -9047,7 +9047,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icwa/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icwa/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other personal effects",
       "coicop": "12.3.2",
@@ -9062,7 +9062,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uo/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uo/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Travel goods",
       "coicop": "12.3.2.1",
@@ -9077,7 +9077,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8up/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8up/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Articles for babies",
       "coicop": "12.3.2.2",
@@ -9092,7 +9092,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other personal effects n.e.c.",
       "coicop": "12.3.2.9",
@@ -9107,7 +9107,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Social protection",
       "coicop": "12.4",
@@ -9122,11 +9122,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ur/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ur/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Child care services",
       "coicop": "12.4.0.1",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.SW12.4.0.2",
@@ -9137,11 +9137,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8us/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8us/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Retirement homes for elderly persons and residences for disabled persons",
       "coicop": "12.4.0.2",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.SW12.4.0.3",
@@ -9152,11 +9152,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ut/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ut/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Services to maintain people in their private homes",
       "coicop": "12.4.0.3",
-      "parent_coicop": "12.4.0"
+      "parent_coicop": "12.4"
     },
     {
       "unique_id": "GB.SW12.5",
@@ -9167,7 +9167,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjvz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Insurance",
       "coicop": "12.5",
@@ -9182,7 +9182,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "House contents insurance",
       "coicop": "12.5.2",
@@ -9197,7 +9197,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/jkwp/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/jkwp/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Health insurance and other insurance",
       "coicop": "12.5.3/5",
@@ -9212,7 +9212,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyq/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyq/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Transport insurance",
       "coicop": "12.5.4",
@@ -9227,7 +9227,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uw/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uw/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Motor vehicle insurance",
       "coicop": "12.5.4.1",
@@ -9242,7 +9242,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ux/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8ux/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Travel insurance",
       "coicop": "12.5.4.2",
@@ -9257,7 +9257,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwa/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjwa/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Financial services n.e.c.",
       "coicop": "12.6",
@@ -9272,7 +9272,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyk/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cjyk/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other financial services (nec)",
       "coicop": "12.6.2",
@@ -9287,7 +9287,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Charges by banks and post offices",
       "coicop": "12.6.2.1",
@@ -9302,7 +9302,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uz/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8uz/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Fees and service charges of brokers, investment counsellors",
       "coicop": "12.6.2.2",
@@ -9317,7 +9317,7 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvy/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/icvy/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other services nec",
       "coicop": "12.7",
@@ -9332,11 +9332,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v2/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v2/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Administrative fees",
       "coicop": "12.7.0.1",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.SW12.7.0.2",
@@ -9347,11 +9347,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v3/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v3/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Legal services and accountancy",
       "coicop": "12.7.0.2",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.SW12.7.0.3",
@@ -9362,11 +9362,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v4/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v4/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Funeral services",
       "coicop": "12.7.0.3",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     },
     {
       "unique_id": "GB.SW12.7.0.4",
@@ -9377,11 +9377,11 @@
       "source_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v5/mm23",
       "api_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l8v5/mm23/data",
       "license": "Open Government Licence v3.0",
-      "cadence": "monthly",
+      "cadence": "annual",
       "unit": "per_mille",
       "division_name": "Other fees and services",
       "coicop": "12.7.0.4",
-      "parent_coicop": "12.7.0"
+      "parent_coicop": "12.7"
     }
   ],
   "external": [

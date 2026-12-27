@@ -34,6 +34,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 import requests
@@ -55,21 +56,29 @@ DATASET_PAGE = (
 _DATASET = "mm23"
 _SOURCE_NAME = "Office for National Statistics"
 _LICENSE = "Open Government Licence v3.0"
-_CADENCE = "monthly"
 
 # "CPI ANNUAL RATE 01.1 : FOOD 2015=100" / "CPI WEIGHTS 01.1 : FOOD" (no
 # suffix) / "CPIH ANNUAL RATE 04.2 : ..." — the code itself uses "." between
 # COICOP levels; ONS's own combined/collapsed series (a group or class ONS
 # doesn't split further) use "-" or "/" within the trailing segment (e.g.
-# "08.2-3", "05.3.1/2") rather than a guessed split of its own.
+# "08.2-3", "05.3.1/2") rather than a guessed split of its own. A trailing
+# letter is ONS splitting a class itself: 07.1.1A is new cars, 07.1.1B
+# second-hand cars. One rate title (01.1.8) abbreviates "ANNUAL" to "ANN".
+_CODE = r"(\d{2}(?:[./-]\d+){0,4}(?:[A-Z]\b)?)"
 _RATE_WEIGHT_RE = re.compile(
-    r"^CPI(H)?\s+(ANNUAL RATE|WEIGHTS)\s+(\d{2}(?:[./-]\d+){0,4})\s*:?\s*(.+?)(?:\s+2015=100)?$",
+    rf"^CPI(H)?\s+(ANN(?:UAL)? RATE|WEIGHTS)\s+{_CODE}\s*:?\s*(.+?)(?:\s+2015=100)?$",
     re.IGNORECASE,
 )
 _INDEX_RE = re.compile(
-    r"^CPI(H)?\s+INDEX\s+(\d{2}(?:[./-]\d+){0,4})\s*:?\s*(.+?)\s+2015=100$",
+    rf"^CPI(H)?\s+INDEX\s+{_CODE}\s*:?\s*(.+?)\s+2015=100$",
     re.IGNORECASE,
 )
+
+# ONS files this one aggregate under two codes: its rate (D7IY) as 08.2 and
+# its weight (CJYB) as 08.2/3, both titled "Telephone and telefax equipment
+# and services". The weight's code is the accurate one — it equals the sum of
+# the published 08.2.0.x and 08.3.0.x weights.
+_CODE_CORRECTIONS = {"08.2": "08.2/3"}
 
 # "CPI: Contribution to all items annual rate: Food & non-alcoholic beverages"
 _CONTRIBUTION_RE = re.compile(
@@ -168,16 +177,28 @@ _CONTRIBUTION_CODE_BY_NAME = {
 }
 
 
-def _parent_coicop(code: str) -> str | None:
-    """The parent is always the code with its last "." segment dropped —
-    true regardless of what separator ("-" or "/") ONS uses *within* that
-    trailing segment for its own combined series, since COICOP's "."
-    boundaries are exactly the hierarchy depth. A 2-digit division code has
-    no parent.
+def _published_categories(codes: Iterable[str]) -> dict[str, str]:
+    """Maps each COICOP code to the published category that covers it: itself,
+    or the combined category ONS folds it into ("05.3.1" -> "05.3.1/2").
     """
-    if "." not in code:
-        return None
-    return code.rsplit(".", 1)[0]
+    covered = dict[str, str]()
+    for code in codes:
+        head, dot, tail = code.rpartition(".")
+        covered |= {f"{head}{dot}{part}": code for part in re.split("[/-]", tail)}
+    return covered | {code: code for code in codes}
+
+
+def _parent_coicop(code: str, categories: dict[str, str]) -> str | None:
+    """The nearest published category above `code`. ONS skips levels and
+    combines siblings, so the code one "." up is often not a category at all:
+    02.2.0.1 sits under 02.2, and 05.3.1.1 under 05.3.1/2. A 2-digit division
+    has no parent.
+    """
+    while "." in code:
+        code = code.rsplit(".", 1)[0]
+        if code in categories:
+            return categories[code]
+    return None
 
 
 @dataclass
@@ -214,12 +235,13 @@ def build_catalog(titles_by_cdid: dict[str, str]) -> Catalog:
         rate_weight_match = _RATE_WEIGHT_RE.match(title)
         if rate_weight_match is not None:
             is_cpih, metric, code, name = rate_weight_match.groups()
+            code = _CODE_CORRECTIONS.get(code, code)
             index_type = "CPIH" if is_cpih else "CPI"
             entry = catalog.setdefault((index_type, code), CatalogEntry(name=name.strip()))
-            if metric.upper() == "ANNUAL RATE":
-                entry.rate_cdid = cdid
-            else:
+            if metric.upper() == "WEIGHTS":
                 entry.weight_cdid = cdid
+            else:
+                entry.rate_cdid = cdid
             continue
 
         contribution_match = _CONTRIBUTION_RE.match(title)
@@ -242,6 +264,7 @@ def _series_source(
     cdid: str,
     name: str,
     unit: str,
+    cadence: str = "monthly",
     coicop: str | None = None,
     parent_coicop: str | None = None,
     division_name: str | None = None,
@@ -257,7 +280,7 @@ def _series_source(
         source_url=source_url,
         api_url=f"{source_url}/data",
         license=_LICENSE,
-        cadence=_CADENCE,
+        cadence=cadence,
         unit=unit,
         division_name=division_name,
         coicop=coicop,
@@ -294,12 +317,19 @@ def build_registry(
                 unit="percent",
             )
 
+    categories = _published_categories(
+        [
+            code
+            for (index_type, code), entry in catalog.items()
+            if index_type == "CPI" and (entry.rate_cdid or entry.weight_cdid)
+        ]
+    )
     for (index_type, code), entry in catalog.items():
         if index_type != "CPI" or code == "00":
             continue
         display_name = _titleize(entry.name)
         is_division = "." not in code
-        parent = None if is_division else _parent_coicop(code)
+        parent = _parent_coicop(code, categories)
 
         # A division's primary measure is its ppt contribution to headline
         # CPI; a sub-division only has its own rate (ONS doesn't publish a
@@ -327,6 +357,7 @@ def build_registry(
                 parent_coicop=parent,
                 division_name=display_name,
                 unit="per_mille",
+                cadence="annual",
             )
 
     return SourceRegistry(

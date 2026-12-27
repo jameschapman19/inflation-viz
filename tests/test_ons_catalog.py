@@ -5,6 +5,7 @@ from inflation_viz.ons_catalog import (
     CatalogEntry,
     _normalize_name,
     _parent_coicop,
+    _published_categories,
     _titleize,
     build_catalog,
     build_registry,
@@ -107,12 +108,55 @@ def test_titleize_matches_the_projects_established_sentence_case() -> None:
     assert _titleize("OILS & FATS") == "Oils and fats"
 
 
-def test_parent_coicop_drops_only_the_last_dot_segment() -> None:
-    assert _parent_coicop("01") is None
-    assert _parent_coicop("01.1") == "01"
-    assert _parent_coicop("01.1.1") == "01.1"
-    assert _parent_coicop("08.2-3") == "08"
-    assert _parent_coicop("05.3.1/2") == "05.3"
+def test_parent_coicop_is_the_nearest_published_category() -> None:
+    categories = _published_categories(
+        ["01", "01.1", "01.1.1", "02", "02.2", "05", "05.3", "05.3.1/2", "08", "08.2-3"]
+    )
+    assert _parent_coicop("01", categories) is None
+    assert _parent_coicop("01.1", categories) == "01"
+    assert _parent_coicop("01.1.1", categories) == "01.1"
+    # A combined category is a child of the level it sits on...
+    assert _parent_coicop("08.2-3", categories) == "08"
+    assert _parent_coicop("05.3.1/2", categories) == "05.3"
+    # ...and the parent of everything filed under either of its codes.
+    assert _parent_coicop("05.3.2.9", categories) == "05.3.1/2"
+    assert _parent_coicop("08.3.0.1", categories) == "08.2-3"
+    # ONS publishes no 02.2.0, so its members sit directly under 02.2.
+    assert _parent_coicop("02.2.0.1", categories) == "02.2"
+
+
+def test_build_catalog_keeps_new_and_second_hand_cars_apart() -> None:
+    catalog = build_catalog(
+        {
+            "D7IK": "CPI ANNUAL RATE 07.1.1A : NEW CARS 2015=100",
+            "D7IL": "CPI ANNUAL RATE 07.1.1B : SECOND-HAND CARS 2015=100",
+            "CJXN": "CPI WEIGHTS 07.1.1A : NEW CARS",
+            "CJXO": "CPI WEIGHTS 07.1.1B : SECOND-HAND CARS",
+        }
+    )
+    assert catalog == {
+        ("CPI", "07.1.1A"): CatalogEntry(name="NEW CARS", rate_cdid="D7IK", weight_cdid="CJXN"),
+        ("CPI", "07.1.1B"): CatalogEntry(
+            name="SECOND-HAND CARS", rate_cdid="D7IL", weight_cdid="CJXO"
+        ),
+    }
+
+
+def test_build_catalog_reads_the_abbreviated_rate_title() -> None:
+    title = "CPI ANN RATE 01.1.8:SUGAR,JAM,HONEY,SYRUPS,CHOCOLATE & CONFECTIONERY 2015=100"
+    assert build_catalog({"D7HO": title})[("CPI", "01.1.8")].rate_cdid == "D7HO"
+
+
+def test_build_catalog_joins_the_telephone_aggregate_ons_files_under_two_codes() -> None:
+    catalog = build_catalog(
+        {
+            "D7IY": "CPI ANNUAL RATE 08.2 : TELEPHONE AND TELEFAX EQUIPMENT AND SERVICES 2015=100",
+            "CJYB": "CPI WEIGHTS 08.2/3 Telephone and telefax equipment and services",
+        }
+    )
+    assert list(catalog) == [("CPI", "08.2/3")]
+    assert catalog[("CPI", "08.2/3")].rate_cdid == "D7IY"
+    assert catalog[("CPI", "08.2/3")].weight_cdid == "CJYB"
 
 
 def test_build_registry_classifies_by_coicop_depth() -> None:
@@ -126,6 +170,11 @@ def test_build_registry_classifies_by_coicop_depth() -> None:
     assert "GB.CP01.1" in registry.subdivisions
     assert "GB.SW01.1" in registry.subdivision_weights
     assert "GB.CP08.2-3" in registry.subdivisions
+
+    # Rates are monthly; ONS publishes one basket weight a year.
+    assert registry.divisions["GB.CP01"].cadence == "monthly"
+    assert registry.weights["GB.W01"].cadence == "annual"
+    assert registry.subdivision_weights["GB.SW01.1"].cadence == "annual"
 
     food = registry.subdivisions["GB.CP01.1"]
     assert food.coicop == "01.1"

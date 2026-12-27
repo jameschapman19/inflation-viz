@@ -28,7 +28,10 @@ def test_all_series_have_provenance_fields(registry: SourceRegistry) -> None:
     for source in registry.all_series.values():
         assert source.source_url.startswith("https://www.ons.gov.uk/")
         assert source.license
-        assert source.cadence == "monthly"
+        annual = (
+            source.unique_id in registry.weights or source.unique_id in registry.subdivision_weights
+        )
+        assert source.cadence == ("annual" if annual else "monthly")
 
 
 def test_divisions_sorted_is_coicop_order(registry: SourceRegistry) -> None:
@@ -79,12 +82,10 @@ def test_subdivision_parent_coicop_matches_the_coicop_tree(registry: SourceRegis
     # 01.1.1 nests under the group 01.1, not directly under the division 01
     assert registry.subdivisions["GB.CP01.1.1"].parent_coicop == "01.1"
     assert registry.subdivisions["GB.CP01.1"].parent_coicop == "01"
-    # ONS's own combined/collapsed series nest under their real parent
-    # depth regardless of what separator it uses within its own trailing
-    # segment ("-" for a group combined under a division, "/" for classes
-    # combined under a group).
+    # Combined series nest like any other, whichever separator ONS uses; the
+    # fixture publishes no group 05.3, so 05.3.1/2 sits under the division.
     assert registry.subdivisions["GB.CP08.2-3"].parent_coicop == "08"
-    assert registry.subdivisions["GB.CP05.3.1/2"].parent_coicop == "05.3"
+    assert registry.subdivisions["GB.CP05.3.1/2"].parent_coicop == "05"
 
 
 def test_subdivision_series_are_distinct_from_division_and_weight_series(
