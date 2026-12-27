@@ -14,12 +14,15 @@ jobs:
       run:
         working-directory: agriculture
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
           cache-dependency-glob: agriculture/uv.lock
           python-version: '3.12'
+      - name: Nothing the refresh publishes is gitignored
+        working-directory: .
+        run: git add --dry-run agriculture/data/latest.json agriculture/data/vintages/ agriculture/web/public/data/ web/src/data/commodity-prices.json
       - run: uv sync --locked --dev
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -31,8 +34,8 @@ jobs:
       run:
         working-directory: agriculture/web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
