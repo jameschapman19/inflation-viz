@@ -27,7 +27,9 @@ export default function PriceCard({ crop, manifest, prices, forecast, onSource }
   const yearOnYear = yearAgo ? (latest.value / yearAgo.value - 1) * 100 : null;
   const visible = prices.filter(p => range === 0 || new Date(p.date).getTime() >= new Date(latest.date).getTime() - range * YEAR_MS);
   const series = forecast?.series?.[crop];
-  const future = forecast
+  // Drawn as issued, from the price it was made from, so prices published since show how it did.
+  const origin = prices.find(p => p.date === forecast?.forecastOrigin);
+  const future = forecast && origin
     ? forecast.points.flatMap(p => (p.unique_id === crop && p.lo != null && p.hi != null ? [{ date: p.ds, point: p.yhat, lo: p.lo, hi: p.hi }] : []))
     : [];
 
@@ -46,7 +48,7 @@ export default function PriceCard({ crop, manifest, prices, forecast, onSource }
           {RANGES.map(n => <button key={n} className={range === n ? 'selected' : ''} aria-pressed={range === n} onClick={() => setRange(n)}>{n ? `${n}Y` : 'All'}</button>)}
         </div>
       </div>
-      <Chart points={visible} unit="USD / t" color="var(--teal)" label={`${commodity.benchmark_name} monthly nominal USD per tonne`} future={showForecast ? future : []} height={210} />
+      <Chart points={visible} unit="USD / t" color="var(--teal)" label={`${commodity.benchmark_name} monthly nominal USD per tonne`} forecast={showForecast && origin ? { origin, points: future } : undefined} height={210} />
       <div className="price-footer">
         <span>Monthly · Nominal USD · Published {releaseDate(manifest.releases.worldbank.published_at)}</span>
         <a href={`/data/downloads/${crop}-prices.csv`} download><Download size={14} /> CSV</a>
@@ -63,7 +65,7 @@ export default function PriceCard({ crop, manifest, prices, forecast, onSource }
           {showForecast && (
             <p>
               {series?.intervalStatus === 'undercovered_in_recent_evaluation' && <strong>Recent evaluation fell below nominal interval coverage. Treat this band as illustrative. </strong>}
-              Revised-history evaluation · Issued {releaseDate(forecast.generatedAt)} · Forecasts are benchmark prices, not crop yields or retail food prices. <Link href="/methodology/#forecasts">Validation details</Link>
+              Revised-history evaluation · Issued {releaseDate(forecast.generatedAt)} from prices to {period(origin!.date)} · Forecasts are benchmark prices, not crop yields or retail food prices. <Link href="/methodology/#forecasts">Validation details</Link>
             </p>
           )}
         </div>
