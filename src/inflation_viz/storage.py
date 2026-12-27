@@ -11,10 +11,8 @@ Layout::
 
 Each fetch run writes a new vintage directory and then refreshes `data/latest`
 to point at it. `data/latest` is what the site build reads; the vintage
-history is what a future point-in-time backtest (inflation-forecast) reads.
-This mirrors the point-in-time integrity requirement in the build spec (§4)
-without building the full versioned backtest store here — that's explicitly
-a Phase 2 (inflation-forecast) requirement.
+history is there for point-in-time backtests in the private forecasting
+repository.
 """
 
 from __future__ import annotations
@@ -117,10 +115,9 @@ def list_vintages(data_dir: Path = DATA_DIR) -> list[str]:
 
 
 def read_latest_forecast(data_dir: Path = DATA_DIR) -> dict[str, Any] | None:
-    """The bottom-up forecast export committed by inflation-forecast's
-    pipeline (`data/forecast/latest.json`), or `None` if no forecast run
-    has ever been published — a real state, not an error, since this repo
-    can build and ship fine before the first forecast lands.
+    """The forecast export the private forecasting repository commits here
+    (`data/forecast/latest.json`), or `None` if no run has ever been
+    published — a real state, not an error: the site builds without one.
     """
     forecast_path = data_dir / "forecast" / "latest.json"
     if not forecast_path.exists():

@@ -1,8 +1,8 @@
 # Agriculture Radar
 
-An implemented first release of the [build brief](docs/BRIEF.md): a country map of wheat, maize, and rice production, yields, changes from the preceding five-year mean, country histories, monthly traded benchmark prices, source drawers, downloads, and methodology. Experimental six-month price outputs come from the separate `agriculture-forecast` project.
+An implemented first release of the [build brief](docs/BRIEF.md): a country map of wheat, maize, and rice production, yields, changes from the preceding five-year mean, country histories, monthly traded benchmark prices, source drawers, downloads, and methodology. Experimental six-month price forecasts come from the private forecasting repository.
 
-The data is real: FAOSTAT QCL production through 2024 and World Bank monthly prices through September 2026 in the initial snapshot. No hand-entered measurements or demo fixtures ship as observations.
+The data is real: FAOSTAT QCL production through 2024 and World Bank monthly prices, refreshed daily. No hand-entered measurements or demo fixtures ship as observations.
 
 Production: [agriculture-radar-omega.vercel.app](https://agriculture-radar-omega.vercel.app), hosted on the same Vercel team as Inflation Radar.
 
@@ -54,40 +54,14 @@ uv run mypy --strict
 cd web
 npm run lint
 npm run check
-cd ..
-node scripts/build.mjs
+npm run build
 ```
 
 The build uses native Next.js output in `web/.next/`, matching the inflation product in this repository. Vercel serves the generated routes and public data files. Browser checks during implementation covered all three crop selectors, China/provider value agreement, missing UK maize observations, year/layer selection, source dialog Escape behavior, CSV contents, the forecast toggle, methodology, and a 390px viewport.
 
 ## Deploy on Vercel
 
-Agriculture Radar follows the inflation product's deployment design: this public repository (`radar-open`, `agriculture/`), its private counterpart (`radar`, `agriculture/`), and Vercel's native GitHub integration for the visualization's `main` branch. See [deployment comparison and setup status](docs/DEPLOYMENT.md).
-
-The Vercel project is `agriculture-radar` in `jameschapman19s-projects`, the same team as Inflation Radar. It is connected to the public GitHub repository: pushes to `main` release production, and other branches receive previews.
-
-The repositories are [radar-open](https://github.com/jameschapman19/radar-open) (public, this directory is `agriculture/`) and `radar` (private, `agriculture/`). The existing Vercel project uses these settings:
-
-| Setting | Value |
-| --- | --- |
-| Framework | Next.js |
-| Root Directory | `agriculture/web` |
-| Install Command | Automatic (package lockfile) |
-| Build Command | Automatic (`package.json` build script) |
-| Output Directory | Next.js default (leave unset) |
-| Node.js | 24.x on Vercel; 22 in CI, matching Inflation Radar |
-| Production Branch | `main` |
-
-The Vercel build uses committed observations and needs no provider credentials or Python runtime. The private `radar` repository holds a data pipeline and is not a Vercel frontend. Keep the public and private repositories separate so forecast methods and evaluation details never enter the frontend build.
-
-For an authenticated CLI:
-
-```sh
-npx vercel link --project agriculture-radar --scope jameschapman19s-projects
-npx vercel deploy --prod --scope jameschapman19s-projects
-```
-
-Project linking selects the owning Vercel team/project. The `.vercel` identity files are ignored by git. Credentials must stay in your Vercel account or secret store.
+Vercel builds the `agriculture-radar` project from this repository with `agriculture/web` as its root directory. See [deployment](docs/DEPLOYMENT.md) for the settings, the outstanding cut-over from the old standalone repository, and manual releases.
 
 ## Refreshing and forecasts
 
@@ -118,4 +92,4 @@ Code: MIT, see `LICENSE`. Data rights remain with the providers and are recorded
 
 ## Shared Radar foundations
 
-The two products share pinned `radar-contracts` releases and brand assets; both private forecast projects use the same Nixtla `radar-forecast` package. Domain adapters preserve their own targets, transforms and hierarchy rules. See the [shared architecture](https://github.com/jameschapman19/radar-open/blob/main/docs/SHARED_ARCHITECTURE.md) and [satellite extension roadmap](https://github.com/jameschapman19/radar-open/blob/main/docs/SATELLITE_ROADMAP.md).
+See the [shared architecture](../docs/SHARED_ARCHITECTURE.md) and [satellite extension roadmap](../docs/SATELLITE_ROADMAP.md).

@@ -32,10 +32,8 @@ from inflation_viz.storage import (
 
 DEFAULT_OUT_DIR = REPO_ROOT / "web" / "src" / "data"
 
-# A forecast run hasn't landed yet on a fresh checkout (or before
-# inflation-forecast's first publish) — this placeholder keeps the frontend
-# buildable in that state. Shape matches inflation-forecast's real export
-# (publish.py), just with nothing in it yet.
+# Written when no forecast has been published, so the frontend still builds:
+# the published export's shape with nothing in it.
 EMPTY_FORECAST_EXPORT: dict[str, Any] = {
     "schemaVersion": 2,
     "generatedAt": None,

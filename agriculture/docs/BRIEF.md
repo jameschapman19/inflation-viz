@@ -6,7 +6,7 @@ Build a public, source-transparent map of agricultural production and food-syste
 
 ## What transfers from the existing projects
 
-Reviewed the default branches of the inflation product in [radar-open](https://github.com/jameschapman19/radar-open) and its private counterpart, including their source registry, storage schema, frontend types, model registry, reconciliation, and backtesting code. Reference heads were `13e44dd59250fa5e62b3b48bf4100e8db99d2578` and `c8d51b499e490ed30964b52605101f267eed5eb3` respectively.
+Reviewed the default branches of the inflation product in [this repository](../../README.md) and its private counterpart, including their source registry, storage schema, frontend types, model registry, reconciliation, and backtesting code. Reference heads were `13e44dd59250fa5e62b3b48bf4100e8db99d2578` and `c8d51b499e490ed30964b52605101f267eed5eb3` respectively.
 
 | Existing pattern | Agriculture adaptation |
 | --- | --- |
@@ -33,7 +33,7 @@ For the public supply product, a useful distinction from existing services would
 
 ## Data feasibility checked
 
-Read-only checks succeeded against the following sources. Full results and sample responses are in [source-checks.json](source-checks.json).
+Read-only checks succeeded against the following sources.
 
 | Source | Useful data | Frequency and scope | What was checked |
 | --- | --- | --- | --- |

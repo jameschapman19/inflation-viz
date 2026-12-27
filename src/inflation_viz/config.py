@@ -103,7 +103,7 @@ def load_context(path: Path = SOURCES_PATH) -> dict[str, SeriesSource]:
 
 
 def load_boe(path: Path = SOURCES_PATH) -> dict[str, SeriesSource]:
-    """Bank of England series (currently just Bank Rate) — see
+    """Bank of England series (Bank Rate, 10-year breakeven) — see
     `sources.yaml`'s `boe:` header comment. `api_url` is only the IADB's
     base query endpoint here; `boe.py`'s fetcher adds the date-range/format
     query params itself at fetch time, since (unlike ONS) an explicit

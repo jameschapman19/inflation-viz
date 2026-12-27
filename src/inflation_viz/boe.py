@@ -29,12 +29,10 @@ ourselves.
 That same help page confirms every other parameter here (`SeriesCodes`,
 `Datefrom`, `CSVF`, `UsingCodes`) against the Bank's own spec, and
 documents no authentication, required headers, or bot-access policy at
-all — this is a plain, self-service download tool. Which makes the 403
-this returned on 2026-09-01 (see fetch.py's `fetch_all` docstring) most
-likely an infrastructure-level bot-protection layer in front of the
-site, not the IADB itself rejecting the request — hence the descriptive
-User-Agent below as a best-effort fix, unverified since
-bankofengland.co.uk is unreachable from the sandbox this was written in.
+all — this is a plain, self-service download tool. The 403 it returned
+on 2026-09-01 (see fetch.py's `fetch_all` docstring) came from bot
+protection in front of the site; the descriptive User-Agent below has
+been accepted since.
 """
 
 from __future__ import annotations
