@@ -2,14 +2,15 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChartSection, StatTile, SubcategoryTable } from "@/components/DetailSections";
+import { childRatesSpec, childWeightsSpec, divisionContributionSpec, divisionWeightSpec } from "@/lib/chartSpec";
 import { divisionColor } from "@/lib/colors";
 import {
+  categoriesUnder,
   childRateSeriesOf,
   childWeightSeriesOf,
   divisionByCoicop,
   divisionsSorted,
   latestPointFor,
-  subdivisionsUnder,
   weightByCoicop,
 } from "@/lib/data";
 import { formatPpt, formatWeight } from "@/lib/format";
@@ -33,7 +34,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ coico
   if (!division) notFound();
 
   const color = divisionColor(coicop);
-  const subdivisions = subdivisionsUnder(coicop);
+  const subdivisions = categoriesUnder(coicop);
   const childRates = childRateSeriesOf(coicop);
   const childWeights = childWeightSeriesOf(coicop);
 
@@ -68,10 +69,10 @@ export default async function DivisionPage({ params }: { params: Promise<{ coico
         )}
       </div>
 
-      <ChartSection heading="Contribution to headline CPI" chart="division-contribution" coicop={coicop} height="360px" />
+      <ChartSection heading="Contribution to headline CPI" spec={divisionContributionSpec(coicop)} height="360px" />
 
       {weight && (
-        <ChartSection heading="Basket weight over time" chart="division-weight" coicop={coicop} height="320px" />
+        <ChartSection heading="Basket weight over time" spec={divisionWeightSpec(coicop)} height="320px" />
       )}
 
       {childWeights.length > 0 && (
@@ -83,9 +84,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ coico
               over time — additive, so this stacks validly (unlike rates, below).
             </>
           }
-          chart="stacked-weight"
-          entries={childWeights}
-          drillBasePath="/subdivision"
+          spec={childWeightsSpec(coicop)}
           height="360px"
         />
       )}
@@ -96,9 +95,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ coico
           lede="Each sub-category's own rate of change, compared side by side — these are independent
             rates rather than pre-weighted contributions, so they're shown as separate lines rather
             than stacked (stacking rates would produce a number that doesn't mean anything)."
-          chart="multiline-rate"
-          entries={childRates}
-          drillBasePath="/subdivision"
+          spec={childRatesSpec(coicop)}
           height="360px"
         />
       )}

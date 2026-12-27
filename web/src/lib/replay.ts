@@ -1,7 +1,8 @@
 import type { DivisionColor } from "./colors";
 import { childColor, divisionColor } from "./colors";
-import type { InflationBand } from "./data";
-import { bandForRate, forecast, forecastFor, hasForecast, registry, series } from "./data";
+import { bandForRate, type InflationBand } from "./bands";
+import { forecast, forecastFor, hasForecast, registry, seriesFor } from "./data";
+import { notYetPublished } from "./forecastSpan";
 
 export const ROOT_ID = "root";
 
@@ -48,28 +49,16 @@ export interface ReplayData {
 
 const round3 = (v: number) => Math.round(v * 1000) / 1000;
 
-function indexByDate(uniqueId: string, rows: Map<string, Map<string, number>>): Map<string, number> {
-  const found = rows.get(uniqueId);
-  if (!found) throw new Error(`series.json has no rows for ${uniqueId}`);
-  return found;
-}
-
-function groupSeries(): Map<string, Map<string, number>> {
-  const grouped = new Map<string, Map<string, number>>();
-  for (const row of series) {
-    let byDate = grouped.get(row.unique_id);
-    if (!byDate) grouped.set(row.unique_id, (byDate = new Map()));
-    byDate.set(row.ds, row.y);
-  }
-  return grouped;
+function valuesByDate(uniqueId: string): Map<string, number> {
+  const points = seriesFor(uniqueId);
+  if (points.length === 0) throw new Error(`series.json has no rows for ${uniqueId}`);
+  return new Map(points.map((p) => [p.ds, p.y]));
 }
 
 export function buildReplayData(): ReplayData {
-  const grouped = groupSeries();
-
   const divisions = [...registry.divisions].sort((a, b) => (a.coicop ?? "").localeCompare(b.coicop ?? ""));
-  const divisionSeries = divisions.map((d) => indexByDate(d.unique_id, grouped));
-  const headlineActual = indexByDate("GB.CPI", grouped);
+  const divisionSeries = divisions.map((d) => valuesByDate(d.unique_id));
+  const headlineActual = valuesByDate("GB.CPI");
 
   // Contributions start later than the headline, and every division must be
   // present for a month to be drawable.
@@ -77,8 +66,8 @@ export function buildReplayData(): ReplayData {
   const lastActual = dates.length - 1;
 
   // Sub-division rates and weights, keyed by coicop.
-  const rateOf = new Map(registry.subdivisions.map((s) => [s.coicop as string, indexByDate(s.unique_id, grouped)]));
-  const weightOf = new Map(registry.subdivisionWeights.map((w) => [w.coicop as string, indexByDate(w.unique_id, grouped)]));
+  const rateOf = new Map(registry.subdivisions.map((s) => [s.coicop as string, valuesByDate(s.unique_id)]));
+  const weightOf = new Map(registry.subdivisionWeights.map((w) => [w.coicop as string, valuesByDate(w.unique_id)]));
   const divisionContribution = new Map(divisions.map((d, i) => [d.coicop as string, divisionSeries[i]]));
 
   /** A sub-division's ppt contribution: last year's basket weight (per mille
@@ -169,19 +158,20 @@ export function buildReplayData(): ReplayData {
 
   const root = nodes[ROOT_ID];
   let projectedFrom: number | null = null;
-  if (hasForecast() && forecast.coverage.missing.length === 0) {
-    const total = new Map(forecastFor(forecast.totalUniqueId as string).map((p) => [p.ds, p.yhat]));
+  const projections = notYetPublished(forecastFor(forecast.totalUniqueId), dates[lastActual]);
+  if (hasForecast() && forecast.coverage.missing.length === 0 && projections.length > 0) {
     const perDivision = divisions.map((d) => new Map(forecastFor(d.unique_id).map((p) => [p.ds, p.yhat])));
     projectedFrom = dates.length;
-    for (const ds of [...total.keys()].sort()) {
-      const at = (m: Map<string, number>, what: string) => {
-        const v = m.get(ds);
-        if (v === undefined) throw new Error(`${what} has no forecast for ${ds}`);
-        return v;
-      };
+    for (const { ds, yhat } of projections) {
       dates.push(ds);
-      root.total.push(round3(at(total, forecast.totalUniqueId as string)));
-      root.values.push(perDivision.map((m, i) => round3(at(m, divisions[i].unique_id))));
+      root.total.push(round3(yhat));
+      root.values.push(
+        perDivision.map((m, i) => {
+          const value = m.get(ds);
+          if (value === undefined) throw new Error(`${divisions[i].unique_id} has no forecast for ${ds}`);
+          return round3(value);
+        }),
+      );
     }
     root.to = dates.length - 1;
   }

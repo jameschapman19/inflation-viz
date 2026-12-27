@@ -35,3 +35,30 @@ export function formatDecimal(value: number, decimals = 1): string {
 export function formatMonth(ds: string, style: "short" | "long" = "short"): string {
   return new Date(`${ds}T00:00:00Z`).toLocaleDateString("en-GB", { month: style, year: "numeric", timeZone: "UTC" });
 }
+
+/** "17 Dec 2026" for an ISO date. */
+export function formatDay(ds: string): string {
+  return new Date(ds).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** The period an observation covers, at the precision its cadence supports. */
+export function formatPeriod(ds: string, cadence: string): string {
+  switch (cadence) {
+    case "daily":
+      return formatDay(ds);
+    case "monthly":
+      return formatMonth(ds);
+    case "annual":
+      return ds.slice(0, 4);
+    default:
+      throw new Error(`No period format for cadence "${cadence}"`);
+  }
+}
+
+/** "+0.3pt" / "-0.25pt" / "No change", for the change next to a rate. A change
+ * that rounds to zero at the precision shown reads "No change", not "+0.0pt". */
+export function formatDelta(delta: number, decimals = 1): string {
+  const rounded = Number(delta.toFixed(decimals));
+  if (rounded === 0) return "No change";
+  return `${rounded > 0 ? "+" : ""}${rounded.toFixed(decimals)}pt`;
+}

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { coicopSlug } from "@/lib/coicopPath";
-import { divisionsSorted, meta, subdivisionsSorted } from "@/lib/data";
+import { categoriesSorted, divisionsSorted, meta } from "@/lib/data";
 import { birthYears } from "@/lib/lifetime";
 import { SITE_URL } from "@/lib/site";
 
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...PAGES,
     ...divisionsSorted().flatMap((d) => (d.coicop ? [`/division/${encodeURIComponent(d.coicop)}`] : [])),
-    ...subdivisionsSorted().flatMap((s) => (s.coicop ? [`/subdivision/${coicopSlug(s.coicop)}`] : [])),
+    ...categoriesSorted().flatMap((s) => (s.coicop ? [`/subdivision/${coicopSlug(s.coicop)}`] : [])),
     ...birthYears().map((year) => `/lifetime/${year}`),
   ];
   return paths.map((path) => ({ url: `${SITE_URL}${path}`, lastModified }));

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Chart } from "@/components/Chart";
+import { contributorsSpec, divisionWeightsSpec } from "@/lib/chartSpec";
 import { divisionColor } from "@/lib/colors";
-import { divisionsSorted, forecast, hasForecast, topLevelWeightChildren } from "@/lib/data";
+import { divisionsSorted, forecast, forecastIssued, hasForecast } from "@/lib/data";
 
 export const metadata = { title: "Contributors — Inflation Radar (UK)" };
 
 export default function ContributorsPage() {
   const divisions = divisionsSorted();
-  const weightChildren = topLevelWeightChildren();
   const missingNames = hasForecast()
     ? divisions
         .filter((d) => d.coicop && forecast.coverage.missing.includes(d.unique_id))
@@ -24,8 +24,8 @@ export default function ContributorsPage() {
           vintage weighting.
           {hasForecast() && (
             <>
-              {" "}Dashed bands past the last real month are this project&apos;s own short-term
-              projection, not ONS data — see <Link href="/methodology">Methodology</Link>.
+              {" "}The faded bands past the last published month are this project&apos;s own
+              projection ({forecastIssued()}), not ONS data — see <Link href="/methodology">Methodology</Link>.
               {missingNames.length > 0 && (
                 <> Not yet projected: {missingNames.join(", ")}.</>
               )}
@@ -35,7 +35,7 @@ export default function ContributorsPage() {
       </section>
 
       <section className="chart-section">
-        <Chart chart="contributors" />
+        <Chart spec={contributorsSpec()} />
       </section>
 
       <p className="muted">Click a division&apos;s band on the chart, or a name below, to see it on its own.</p>
@@ -70,19 +70,16 @@ export default function ContributorsPage() {
         </table>
       </section>
 
-      {weightChildren.length > 0 && (
-        <section>
-          <h2>Basket weight by division</h2>
-          <p className="lede">
-            Each division&apos;s share of the household basket over time, in per mille (parts per
-            1000) — weights are additive, so unlike contribution they stack validly. Refreshed by
-            ONS each January/February.
-          </p>
-          <div className="chart-section">
-            <Chart chart="stacked-weight" entries={weightChildren} drillBasePath="/division" />
-          </div>
-        </section>
-      )}
+      <section>
+        <h2>Basket weight by division</h2>
+        <p className="lede">
+          Each division&apos;s share of the household basket over time, in per mille (parts per
+          1000). Refreshed by ONS each January/February.
+        </p>
+        <div className="chart-section">
+          <Chart spec={divisionWeightsSpec()} />
+        </div>
+      </section>
     </>
   );
 }

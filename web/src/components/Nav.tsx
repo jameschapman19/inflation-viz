@@ -20,7 +20,7 @@ export function Nav() {
   return (
     <nav>
       {LINKS.map((link) => (
-        <Link key={link.href} href={link.href} className={pathname === link.href ? "active" : ""}>
+        <Link key={link.href} href={link.href} className={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "active" : ""}>
           {link.label}
         </Link>
       ))}

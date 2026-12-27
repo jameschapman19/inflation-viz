@@ -5,6 +5,7 @@ import { divisionColor, subdivisionColor } from "@/lib/colors";
 import {
   divisionsSorted,
   forecast,
+  forecastIssued,
   hasForecast,
   meta,
   registry,
@@ -87,8 +88,8 @@ export default function MethodologyPage() {
         <h1>Methodology &amp; sources</h1>
         <p className="lede">
           Every ONS series behind this site — headline, all 12 divisions, and their full
-          sub-category tree — is discovered live from ONS&apos;s own bulk dataset at refresh time,
-          not hand-typed; nothing here is stale by construction. <code>sources.yaml</code> lists
+          sub-category tree — is discovered from ONS&apos;s own bulk dataset at each refresh, not
+          hand-typed. <code>sources.yaml</code> lists
           this pipeline&apos;s deliberate exceptions to that: a small number of additional,
           individually hand-typed ONS series, Bank of England data (a different provider
           entirely), and non-ONS reference sources — see below.
@@ -128,9 +129,10 @@ export default function MethodologyPage() {
             than ONS&apos;s timeseries API, so it&apos;s fetched by its own small pipeline module
             (<code>boe.py</code>). Bank Rate is the Bank&apos;s own lever for bringing inflation
             back to target; 10-year breakeven inflation is the Bank&apos;s own zero-coupon
-            inflation curve — the gap between conventional and index-linked gilt yields, i.e. what
-            the bond market itself expects inflation to average over the next decade, not
-            something derived here.
+            inflation curve, not something derived here: the gap between conventional and
+            index-linked gilt yields. Index-linked gilts pay RPI, so it prices RPI rather than CPI,
+            and it includes a risk premium as well as expected inflation. Both are daily series;
+            the homepage compares the latest reading with the one a month earlier.
           </p>
           <SourceTable
             rows={registry.boe}
@@ -194,8 +196,11 @@ export default function MethodologyPage() {
       </section>
 
       <section>
-        <h2>Not yet ingested</h2>
-        <p className="muted">Reserved in the source registry for Phase 2 forecasting exogenous regressors.</p>
+        <h2>Archived, not charted</h2>
+        <p className="lede">
+          Energy tariffs and road-fuel prices are collected into <code>data/drivers/</code> with
+          the same provenance as everything else, but no page shows them.
+        </p>
         <SourceTable<ReferenceTableSource>
           rows={registry.external}
           columns={[
@@ -209,17 +214,19 @@ export default function MethodologyPage() {
 
       {hasForecast() && (
         <section>
-          <h2>Short-term projection</h2>
+          <h2>Projection</h2>
           <p>
-            The dashed continuation on the headline and contributors charts is this project&apos;s
-            own short-term projection, not an ONS figure.
+            The dashed lines and faded bands on the charts are this project&apos;s own projection,
+            not an ONS figure. The current one was {forecastIssued()}, and
+            runs {forecast.horizonMonths} months from there.
+          </p>
+          <p>
+            Line charts draw it whole, as it was issued, so the months ONS has published since show
+            how it did. Stacked charts and the replay hold one value per month, so there each
+            published month replaces the projected one.
           </p>
           <p className="muted">
-            Based on observations through {forecast.forecastOrigin};
-            projects {forecast.horizonMonths} months ahead.
-          </p>
-          <p className="muted">
-            Currently projects {forecast.coverage.included.length} of 12 divisions.
+            Covers {forecast.coverage.included.length} of 12 divisions.
             {missingNames.length > 0 && <> Not yet covered: {missingNames.join(", ")}.</>}
           </p>
         </section>
@@ -230,8 +237,8 @@ export default function MethodologyPage() {
         <p>
           Every fetch writes an immutable, timestamped vintage snapshot rather than overwriting the
           last one — see <code>data/vintages/</code>. The site is always built from the newest
-          vintage; older vintages are kept for future point-in-time backtesting (see the{" "}
-          <code>radar</code> repository).
+          vintage; older vintages are kept so that a forecast can be tested against the data as it stood
+          at the time.
         </p>
         <p className="muted">Latest vintage: {meta.latestVintage ?? "none — run the fetcher first"}</p>
       </section>

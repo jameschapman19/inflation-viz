@@ -12,3 +12,11 @@ export function bandForRate(value: number): InflationBand {
   if (value <= 5) return "elevated";
   return "high";
 }
+
+/** Real pay growth against zero, with a dead zone: within 0.2 points pay is
+ * treading water and gets no colour. */
+export function bandForPay(value: number): "rising" | "falling" | undefined {
+  if (value > 0.2) return "rising";
+  if (value < -0.2) return "falling";
+  return undefined;
+}

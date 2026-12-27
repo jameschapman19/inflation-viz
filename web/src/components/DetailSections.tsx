@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import type { ChartKind } from "@/components/Chart";
 import { Chart } from "@/components/Chart";
 import { coicopSlug } from "@/lib/coicopPath";
 import { childColor } from "@/lib/colors";
-import type { ChildSeries } from "@/lib/data";
+import { formatPeriod } from "@/lib/format";
+import type { ChartSpec } from "@/lib/charts";
 import type { SeriesPoint, SeriesSource } from "@/lib/types";
 
 /** One "latest value" tile in a detail page's stat row (12-month rate,
@@ -26,7 +26,7 @@ export function StatTile({
       <div className="stat-label">{label}</div>
       <div className="stat-value">{format(point.y)}</div>
       <div className="stat-meta">
-        {point.ds} · <a href={source.source_url}>{source.cdid}</a>
+        {formatPeriod(point.ds, source.cadence)} · <a href={source.source_url}>{source.cdid}</a>
       </div>
     </div>
   );
@@ -38,18 +38,12 @@ export function StatTile({
 export function ChartSection({
   heading,
   lede,
-  chart,
-  coicop,
-  entries,
-  drillBasePath,
+  spec,
   height,
 }: {
   heading: string;
   lede?: ReactNode;
-  chart: ChartKind;
-  coicop?: string;
-  entries?: ChildSeries[];
-  drillBasePath?: string;
+  spec: ChartSpec;
   height: string;
 }) {
   return (
@@ -57,7 +51,7 @@ export function ChartSection({
       <h2>{heading}</h2>
       {lede && <p className="lede">{lede}</p>}
       <div className="chart-section">
-        <Chart chart={chart} coicop={coicop} entries={entries} drillBasePath={drillBasePath} height={height} />
+        <Chart spec={spec} height={height} />
       </div>
     </section>
   );

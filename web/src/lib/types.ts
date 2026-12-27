@@ -35,7 +35,7 @@ export interface Registry {
    * measures (RPI), some outside CPI entirely (real wage growth) — see
    * sources.yaml's `context:` section. */
   context: SeriesSource[];
-  /** Bank of England series (currently just Bank Rate) — a different
+  /** Bank of England series (Bank Rate, 10-year breakeven) — a different
    * provider, fetched via boe.py rather than the ONS pipeline. Same
    * SeriesSource shape; `dataset` is "iadb" rather than an ONS dataset. */
   boe: SeriesSource[];

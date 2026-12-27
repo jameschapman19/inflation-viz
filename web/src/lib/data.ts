@@ -1,8 +1,11 @@
+import "server-only";
 import provenanceData from "@/data/provenance.json";
 import registryData from "@/data/registry.json";
 import seriesData from "@/data/series.json";
 import metaData from "@/data/meta.json";
 import forecastData from "@/data/forecast.json";
+import { changeOverMonth } from "./change";
+import { formatDay, formatMonth, formatPeriod } from "./format";
 import type {
   ForecastExport,
   ForecastPoint,
@@ -14,17 +17,19 @@ import type {
 } from "./types";
 
 export const registry = registryData as Registry;
-export const series = seriesData as SeriesPoint[];
-export const provenance = provenanceData as ProvenanceRecord[];
+const provenance = provenanceData as ProvenanceRecord[];
 export const meta = metaData as Meta;
 export const forecast = forecastData as ForecastExport;
 
-/** Whether a real forecast run has been published — false on a fresh
- * checkout or before inflation-forecast's first publish, in which case
- * `forecast` is the empty placeholder `export_forecast()` writes.
- */
+/** Whether a forecast has been published; if not, `forecast` is the empty
+ * placeholder `export_forecast()` writes. */
 export function hasForecast(): boolean {
   return forecast.points.length > 0;
+}
+
+/** When the published forecast was made and what it had seen, for captions. */
+export function forecastIssued(): string {
+  return `issued ${formatDay(forecast.generatedAt as string)} from data to ${formatMonth(forecast.forecastOrigin as string)}`;
 }
 
 /** A single series' forecast points, sorted by date — either one of the 12
@@ -37,17 +42,17 @@ export function forecastFor(uniqueId: string): ForecastPoint[] {
     .sort((a, b) => a.ds.localeCompare(b.ds));
 }
 
+const seriesById = Map.groupBy(seriesData as SeriesPoint[], (row) => row.unique_id);
+for (const points of seriesById.values()) points.sort((a, b) => a.ds.localeCompare(b.ds));
+
+/** A series' observations, oldest first; empty if the latest vintage has none. */
 export function seriesFor(uniqueId: string): SeriesPoint[] {
-  return series.filter((row) => row.unique_id === uniqueId).sort((a, b) => a.ds.localeCompare(b.ds));
+  return seriesById.get(uniqueId) ?? [];
 }
 
 export function latestPointFor(uniqueId: string): SeriesPoint | undefined {
   const points = seriesFor(uniqueId);
   return points[points.length - 1];
-}
-
-export function provenanceFor(uniqueId: string): ProvenanceRecord | undefined {
-  return provenance.find((row) => row.unique_id === uniqueId);
 }
 
 function sortByCoicop<T extends { coicop: string | null }>(items: T[]): T[] {
@@ -66,10 +71,6 @@ export function divisionByCoicop(coicop: string): SeriesSource | undefined {
   return registry.divisions.find((d) => d.coicop === coicop);
 }
 
-export function divisionCoicopByName(name: string): string | undefined {
-  return registry.divisions.find((d) => d.division_name === name)?.coicop ?? undefined;
-}
-
 export function weightByCoicop(coicop: string): SeriesSource | undefined {
   return registry.weights.find((w) => w.coicop === coicop);
 }
@@ -82,20 +83,28 @@ export function subdivisionWeightsSorted(): SeriesSource[] {
   return sortByCoicop(registry.subdivisionWeights);
 }
 
-export function subdivisionByCoicop(coicop: string): SeriesSource | undefined {
-  return registry.subdivisions.find((s) => s.coicop === coicop);
-}
-
 export function subdivisionWeightByCoicop(coicop: string): SeriesSource | undefined {
   return registry.subdivisionWeights.find((w) => w.coicop === coicop);
 }
 
-/** Sub-divisions whose immediate parent is the given division/group COICOP
- * code — used to list a division's own sub-categories (e.g. "07" ->
- * 07.1/07.2/07.3) or a group's nested classes (e.g. "07.2" -> 07.2.2).
- */
-export function subdivisionsUnder(parentCoicop: string): SeriesSource[] {
-  return subdivisionsSorted().filter((s) => s.parent_coicop === parentCoicop);
+/** Every category below division level, once each, as its 12-month rate series
+ * — or its basket weight, for the few ONS publishes no rate for. */
+export function categoriesSorted(): SeriesSource[] {
+  const rated = new Set(registry.subdivisions.map((s) => s.coicop));
+  return sortByCoicop([...registry.subdivisions, ...registry.subdivisionWeights.filter((w) => !rated.has(w.coicop))]);
+}
+
+export function categoryByCoicop(coicop: string): SeriesSource | undefined {
+  return categoriesSorted().find((s) => s.coicop === coicop);
+}
+
+/** The categories one level down: a group's classes, a class's subclasses. */
+export function categoriesUnder(parentCoicop: string): SeriesSource[] {
+  return categoriesSorted().filter((s) => s.parent_coicop === parentCoicop);
+}
+
+export function subdivisionByCoicop(coicop: string): SeriesSource | undefined {
+  return registry.subdivisions.find((s) => s.coicop === coicop);
 }
 
 export interface ChildSeries {
@@ -134,7 +143,9 @@ export function topLevelWeightChildren(): ChildSeries[] {
  * never stacked.
  */
 export function childRateSeriesOf(parentCoicop: string): ChildSeries[] {
-  return subdivisionsUnder(parentCoicop).map(toChildSeries);
+  return subdivisionsSorted()
+    .filter((s) => s.parent_coicop === parentCoicop)
+    .map(toChildSeries);
 }
 
 /** A division or subdivision's direct sub-categories' own basket weights —
@@ -146,145 +157,52 @@ export function childWeightSeriesOf(parentCoicop: string): ChildSeries[] {
     .map(toChildSeries);
 }
 
-export { bandForRate, type InflationBand } from "./bands";
-import { bandForRate, type InflationBand } from "./bands";
-
-export interface HeadlineStat {
+export interface Stat {
   name: string;
   value: number;
+  /** The latest reading's period, formatted for its cadence. */
   period: string;
   sourceUrl: string;
   nextRelease: string | null;
-  deltaFromPreviousMonth: number | null;
-  band: InflationBand;
+  changeOverMonth: number | null;
 }
 
-function rateStatFor(source: SeriesSource): HeadlineStat | undefined {
-  const points = seriesFor(source.unique_id);
+/** The latest reading of a registry series, or undefined when this vintage has
+ * no data for it (a Bank of England outage skips those series for the day). */
+function statFor(sources: SeriesSource[], uniqueId: string): Stat | undefined {
+  const source = sources.find((s) => s.unique_id === uniqueId);
+  if (!source) throw new Error(`${uniqueId} is not in the registry`);
+  const points = seriesFor(uniqueId);
+  if (points.length === 0) return undefined;
   const latest = points[points.length - 1];
-  if (!latest) return undefined;
-  const previous = points[points.length - 2];
+  const nextRelease = provenance.find((row) => row.unique_id === uniqueId)?.next_release_date;
   return {
     name: source.name,
     value: latest.y,
-    period: latest.ds,
+    period: formatPeriod(latest.ds, source.cadence),
     sourceUrl: source.source_url,
-    nextRelease: provenanceFor(source.unique_id)?.next_release_date ?? null,
-    deltaFromPreviousMonth: previous ? latest.y - previous.y : null,
-    band: bandForRate(latest.y),
+    nextRelease: nextRelease ? formatDay(nextRelease) : null,
+    changeOverMonth: changeOverMonth(points),
   };
 }
 
-export function headlineStats(): HeadlineStat[] {
-  return registry.headline
-    .map(rateStatFor)
-    .filter((s): s is HeadlineStat => s !== undefined);
-}
+const isStat = (stat: Stat | undefined): stat is Stat => stat !== undefined;
 
-const RPI_UNIQUE_ID = "GB.RPI";
+export const cpiStat = () => statFor(registry.headline, "GB.CPI") as Stat;
 
-/** RPI's 12-month rate — a legacy measure ONS still publishes (rail fares,
- * some student loans and index-linked gilts still reference it), banded
- * the same way as CPI/CPIH even though it isn't itself the MPC's target.
- * Structurally runs above CPI (the "formula effect"), so it lands in a
- * higher band more easily — that's an honest signal, not a bug. Returns
- * undefined until this series has data in series.json, same "recent
- * registry addition" gate as realWageGrowth().
- */
-export function rpiStat(): HeadlineStat | undefined {
-  const source = registry.context.find((s) => s.unique_id === RPI_UNIQUE_ID);
-  return source ? rateStatFor(source) : undefined;
-}
+/** CPI, CPIH and RPI. RPI is a legacy measure still used for rail fares, some
+ * student loans and index-linked gilts; it runs structurally above CPI. */
+export const inflationStats = () =>
+  [...registry.headline.map((s) => statFor(registry.headline, s.unique_id)), statFor(registry.context, "GB.RPI")].filter(isStat);
 
-/** "+0.3pt" / "-0.2pt" / "No change" — used next to a stat's headline value. */
-export function formatDelta(delta: number): string {
-  if (delta === 0) return "No change";
-  return `${delta > 0 ? "+" : ""}${delta.toFixed(1)}pt`;
-}
+/** Real regular pay growth: ONS's own calculation, not nominal pay minus CPI. */
+export const realPayStat = () => statFor(registry.context, "GB.WAGE.REAL");
 
-export interface ContextStat {
-  value: number;
-  period: string;
-  sourceUrl: string;
-  deltaFromPreviousMonth: number | null;
-  /** null inside the dead zone around zero — real pay is genuinely
-   * treading water, not meaningfully rising or falling, so it gets no
-   * color signal rather than a forced red/green call. */
-  band: "rising" | "falling" | null;
-}
+export const bankRateStat = () => statFor(registry.boe, "GB.BOE.RATE");
 
-const REAL_WAGE_GROWTH_UNIQUE_ID = "GB.WAGE.REAL";
-
-/** Real (CPI-deflated) regular pay growth — ONS's own calculation (Average
- * Weekly Earnings, real terms), not derived here from nominal pay minus
- * CPI. Returns undefined until this series has data in series.json — it's
- * a recent addition to the registry, so it only starts appearing after
- * the next scheduled ONS refresh.
- */
-export function realWageGrowth(): ContextStat | undefined {
-  const source = registry.context.find((s) => s.unique_id === REAL_WAGE_GROWTH_UNIQUE_ID);
-  if (!source) return undefined;
-
-  const points = seriesFor(source.unique_id);
-  const latest = points[points.length - 1];
-  if (!latest) return undefined;
-  const previous = points[points.length - 2];
-
-  return {
-    value: latest.y,
-    period: latest.ds,
-    sourceUrl: source.source_url,
-    deltaFromPreviousMonth: previous ? latest.y - previous.y : null,
-    band: latest.y > 0.2 ? "rising" : latest.y < -0.2 ? "falling" : null,
-  };
-}
-
-export interface LevelStat {
-  value: number;
-  period: string;
-  sourceUrl: string;
-  deltaFromPreviousMonth: number | null;
-}
-
-const BANK_RATE_UNIQUE_ID = "GB.BOE.RATE";
-
-/** The Bank of England's policy rate — the tool being used to bring
- * inflation back to target, shown unbanded (no "good/bad" color): unlike
- * a 12-month rate, a policy rate level has no target of its own to be
- * near or far from. Returns undefined until this series has data in
- * series.json (see boe.ts's fetcher — a different provider from every
- * ONS series, so it lands in registry.boe, not registry.context).
- */
-export function bankRate(): LevelStat | undefined {
-  const source = registry.boe.find((s) => s.unique_id === BANK_RATE_UNIQUE_ID);
-  if (!source) return undefined;
-
-  const points = seriesFor(source.unique_id);
-  const latest = points[points.length - 1];
-  if (!latest) return undefined;
-  const previous = points[points.length - 2];
-
-  return {
-    value: latest.y,
-    period: latest.ds,
-    sourceUrl: source.source_url,
-    deltaFromPreviousMonth: previous ? latest.y - previous.y : null,
-  };
-}
-
-const BREAKEVEN_10Y_UNIQUE_ID = "GB.BOE.BREAKEVEN10Y";
-
-/** The market's own 10-year inflation forecast, implied by the gap
- * between conventional and index-linked gilt yields — the Bank of
- * England's own zero-coupon "inflation" curve (not derived here from
- * nominal minus real ourselves). Banded the same way as CPI/CPIH/RPI
- * since it's genuinely the same kind of number, just forward-looking and
- * market-implied rather than realised.
- */
-export function giltBreakevenInflation(): HeadlineStat | undefined {
-  const source = registry.boe.find((s) => s.unique_id === BREAKEVEN_10Y_UNIQUE_ID);
-  return source ? rateStatFor(source) : undefined;
-}
+/** The Bank's zero-coupon 10-year inflation curve. Index-linked gilts pay RPI,
+ * so this is RPI inflation plus a risk premium: not comparable with the 2% CPI target. */
+export const breakevenStat = () => statFor(registry.boe, "GB.BOE.BREAKEVEN10Y");
 
 export interface WeightRow {
   coicop: string;

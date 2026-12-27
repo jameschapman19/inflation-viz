@@ -2,21 +2,24 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChartSection, StatTile, SubcategoryTable } from "@/components/DetailSections";
+import { childRatesSpec, childWeightsSpec, subdivisionRateSpec, subdivisionWeightSpec } from "@/lib/chartSpec";
 import { coicopFromSlug, coicopSlug } from "@/lib/coicopPath";
 import { subdivisionColor } from "@/lib/colors";
 import {
+  categoriesSorted,
+  categoriesUnder,
+  categoryByCoicop,
   childRateSeriesOf,
   childWeightSeriesOf,
+  divisionByCoicop,
   latestPointFor,
   subdivisionByCoicop,
-  subdivisionsSorted,
-  subdivisionsUnder,
   subdivisionWeightByCoicop,
 } from "@/lib/data";
 import { formatPercent, formatWeight } from "@/lib/format";
 
 export function generateStaticParams() {
-  return subdivisionsSorted().map((s) => {
+  return categoriesSorted().map((s) => {
     const coicop = s.coicop as string;
     if (coicop.includes("_")) throw new Error(`COICOP code ${coicop} contains "_", which the URL form reserves for "/"`);
     return { coicop: coicopSlug(coicop) };
@@ -25,22 +28,23 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ coicop: string }> }) {
   const coicop = coicopFromSlug((await params).coicop);
-  const subdivision = subdivisionByCoicop(coicop);
-  return { title: `${subdivision?.division_name ?? coicop} — Inflation Radar (UK)` };
+  return { title: `${categoryByCoicop(coicop)?.division_name ?? coicop} — Inflation Radar (UK)` };
 }
 
 export default async function SubdivisionPage({ params }: { params: Promise<{ coicop: string }> }) {
   const coicop = coicopFromSlug((await params).coicop);
-  const subdivision = subdivisionByCoicop(coicop);
+  const category = categoryByCoicop(coicop);
+  if (!category) notFound();
+  const rate = subdivisionByCoicop(coicop);
   const weight = subdivisionWeightByCoicop(coicop);
-  if (!subdivision) notFound();
 
-  const parentCoicop = subdivision.parent_coicop ?? "";
-  const isParentTopLevelDivision = !parentCoicop.includes(".");
-  const parentHref = isParentTopLevelDivision ? `/division/${parentCoicop}` : `/subdivision/${coicopSlug(parentCoicop)}`;
+  const parentCoicop = category.parent_coicop as string;
+  const parentDivision = divisionByCoicop(parentCoicop);
+  const parentName = (parentDivision ?? categoryByCoicop(parentCoicop))?.division_name;
+  const parentHref = parentDivision ? `/division/${parentCoicop}` : `/subdivision/${coicopSlug(parentCoicop)}`;
 
   const color = subdivisionColor(coicop);
-  const children = subdivisionsUnder(coicop);
+  const children = categoriesUnder(coicop);
   const childRates = childRateSeriesOf(coicop);
   const childWeights = childWeightSeriesOf(coicop);
 
@@ -50,22 +54,30 @@ export default async function SubdivisionPage({ params }: { params: Promise<{ co
         <span className="pill" style={{ "--accent": color } as CSSProperties}>
           COICOP {coicop}
         </span>
-        <h1>{subdivision.division_name}</h1>
+        <h1>{category.division_name}</h1>
         <p className="lede">
-          A sub-category within <Link href={parentHref}>{parentCoicop}</Link>. This is the
-          sub-category&apos;s own 12-month rate of change — a different thing from the ppt
-          contribution shown on the top-level division pages, since ONS only publishes that
-          contribution measure at the 2-digit division level.
+          A sub-category within <Link href={parentHref}>{parentName}</Link>.{" "}
+          {rate ? (
+            <>
+              This is the sub-category&apos;s own 12-month rate of change — a different thing from
+              the ppt contribution shown on the top-level division pages, since ONS only publishes
+              that contribution measure at the 2-digit division level.
+            </>
+          ) : (
+            <>ONS publishes a basket weight for this sub-category but no 12-month rate of its own.</>
+          )}
         </p>
       </section>
 
       <div className="stat-row">
-        <StatTile
-          label="12-month rate"
-          point={latestPointFor(subdivision.unique_id)}
-          format={formatPercent}
-          source={subdivision}
-        />
+        {rate && (
+          <StatTile
+            label="12-month rate"
+            point={latestPointFor(rate.unique_id)}
+            format={formatPercent}
+            source={rate}
+          />
+        )}
         {weight && (
           <StatTile
             label="Basket weight"
@@ -76,10 +88,10 @@ export default async function SubdivisionPage({ params }: { params: Promise<{ co
         )}
       </div>
 
-      <ChartSection heading="12-month rate" chart="subdivision-rate" coicop={coicop} height="360px" />
+      {rate && <ChartSection heading="12-month rate" spec={subdivisionRateSpec(coicop)} height="360px" />}
 
       {weight && (
-        <ChartSection heading="Basket weight over time" chart="subdivision-weight" coicop={coicop} height="320px" />
+        <ChartSection heading="Basket weight over time" spec={subdivisionWeightSpec(coicop)} height="320px" />
       )}
 
       {childWeights.length > 0 && (
@@ -87,13 +99,11 @@ export default async function SubdivisionPage({ params }: { params: Promise<{ co
           heading="Basket weight by sub-category"
           lede={
             <>
-              {subdivision.division_name}&apos;s basket weight, broken down further — additive, so
+              {category.division_name}&apos;s basket weight, broken down further — additive, so
               this stacks validly (unlike rates, below).
             </>
           }
-          chart="stacked-weight"
-          entries={childWeights}
-          drillBasePath="/subdivision"
+          spec={childWeightsSpec(coicop)}
           height="320px"
         />
       )}
@@ -103,9 +113,7 @@ export default async function SubdivisionPage({ params }: { params: Promise<{ co
           heading="Sub-category 12-month rates"
           lede="Each sub-category's own rate of change, compared side by side rather than stacked —
             see the division page for why."
-          chart="multiline-rate"
-          entries={childRates}
-          drillBasePath="/subdivision"
+          spec={childRatesSpec(coicop)}
           height="320px"
         />
       )}
@@ -113,7 +121,7 @@ export default async function SubdivisionPage({ params }: { params: Promise<{ co
       {children.length > 0 && <SubcategoryTable rows={children} showCoicopColumn={false} />}
 
       <nav className="division-pager">
-        <Link href={parentHref}>&larr; Back to {parentCoicop}</Link>
+        <Link href={parentHref}>&larr; Back to {parentName}</Link>
         <Link href="/contributors">All divisions</Link>
       </nav>
     </>

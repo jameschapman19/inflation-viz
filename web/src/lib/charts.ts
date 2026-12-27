@@ -1,24 +1,80 @@
 import type { EChartsOption, SeriesOption } from "echarts";
-import { CHART_SURFACE, GRIDLINE, HEADLINE_COLOR, MUTED_TEXT, childColor, divisionColor, subdivisionColor } from "./colors";
-import type { ChildSeries } from "./data";
-import type { ForecastBand, ForecastPoint, SeriesPoint, SeriesSource } from "./types";
-import {
-  childWeightSeriesOf,
-  divisionByCoicop,
-  forecast,
-  forecastFor,
-  hasForecast,
-  registry,
-  seriesFor,
-  subdivisionByCoicop,
-  subdivisionWeightByCoicop,
-  topLevelContributionChildren,
-  weightByCoicop,
-  weightsSorted,
-} from "./data";
-import { formatPercent, formatWeight } from "./format";
+import { CHART_SURFACE, GRIDLINE, MUTED_TEXT, type DivisionColor } from "./colors";
+import { formatPercent, formatPeriod, formatPpt, formatWeight } from "./format";
+
+/**
+ * Turns a `ChartSpec` into an ECharts option. This half runs in the browser, so
+ * it must not import `data.ts`: that would ship every series on the site to
+ * every page. `chartSpec.ts` picks out what one chart needs, on the server.
+ */
 
 export type ChartMode = "light" | "dark";
+export type Unit = "rate" | "ppt" | "weight";
+export type Point = [ds: string, y: number];
+
+export interface LineSeries {
+  name: string;
+  color: DivisionColor;
+  points: Point[];
+  /** Page a click on the line opens. */
+  href?: string;
+}
+
+/** A forecast as issued: `points` starts with the observation at its origin. */
+export interface Projection {
+  name: string;
+  color: DivisionColor;
+  points: Point[];
+  /** Prediction intervals, narrowest first. */
+  bands: { level: number; points: [ds: string, lo: number, hi: number][] }[];
+}
+
+export interface StackMember {
+  name: string;
+  color: DivisionColor;
+  href: string;
+  /** One value per entry of the spec's `dates`. */
+  values: number[];
+  /** One value per entry of `projectedDates`, or null if this member is not projected. */
+  projected: number[] | null;
+}
+
+export interface TreemapNode {
+  name: string;
+  value: number;
+  href: string;
+  color: DivisionColor;
+  children?: TreemapNode[];
+}
+
+export type ChartSpec =
+  | {
+      /** Independent series on one axis. Rates belong here: they do not add up, so never stack them. */
+      kind: "lines";
+      unit: Unit;
+      axisName?: string;
+      /** "area" fills to zero; "step" is for annual weights that hold between rebasings. */
+      shape: "line" | "area" | "step";
+      series: LineSeries[];
+      projection: Projection | null;
+    }
+  | {
+      /** Additive series only: contributions, which ONS pre-weights to sum to the headline, and basket weights. */
+      kind: "stack";
+      unit: Unit;
+      axisName: string;
+      dates: string[];
+      members: StackMember[];
+      /** Last actual month, then each projected month after it. Empty when nothing is projected. */
+      projectedDates: string[];
+    }
+  | { kind: "treemap"; nodes: TreemapNode[] };
+
+const UNITS: Record<Unit, { axis: string; format: (value: number) => string; cadence: string }> = {
+  rate: { axis: "{value}%", format: formatPercent, cadence: "monthly" },
+  ppt: { axis: "{value}", format: formatPpt, cadence: "monthly" },
+  weight: { axis: "{value}", format: formatWeight, cadence: "annual" },
+};
 
 const FONT_FAMILY = "system-ui, -apple-system, 'Segoe UI', sans-serif";
 
@@ -28,50 +84,40 @@ const FONT_FAMILY = "system-ui, -apple-system, 'Segoe UI', sans-serif";
 // standard way to read uncertain/projected data as visually secondary.
 const FORECAST_OPACITY = 0.55;
 
-// Series ids ending in this suffix are marked as forecast points in the
-// tooltip formatter below — needed specifically for stackedChildrenChart,
-// whose forecast series intentionally *share* their real counterpart's
-// name (to avoid doubling the legend), so the name alone can't tell them
-// apart in a tooltip. headlineChart/singleSeriesChart give their forecast
-// series distinctly-worded names instead and don't need this.
+// Marks a stack's forecast series for the tooltip: they share their real
+// counterpart's name, so that the two share one legend entry.
 const FORECAST_ID_SUFFIX = "-forecast";
 
 interface TooltipParam {
-  axisValueLabel?: string;
   seriesName?: string;
   seriesId?: string;
   marker?: string;
   value?: [string, number];
 }
 
-/** A `tooltip.formatter` for axis-trigger tooltips that renders every
- * series' value through `formatValue` instead of ECharts' default (which
- * prints the raw, unrounded number) — the one tooltip formatter every
- * chart in this file uses, parameterized by unit (percent vs. per-mille)
- * and decimal precision per chart. Series hidden from the legend by name
- * (the confidence-band helper series) are also hidden here.
- */
-function axisTooltipFormatter(formatValue: (value: number) => string) {
+/** Renders the period and every series' value in the chart's own unit;
+ * ECharts' default prints the raw date and unrounded numbers. */
+function axisTooltipFormatter(unit: Unit) {
+  const { format, cadence } = UNITS[unit];
   return (raw: unknown): string => {
     const params = (Array.isArray(raw) ? raw : [raw]) as TooltipParam[];
-    const visible = params.filter(
-      (p) => Array.isArray(p.value) && typeof p.value[1] === "number" && !Number.isNaN(p.value[1]) && !p.seriesName?.startsWith("__"),
-    );
+    // Interval bands hold widths, not values, so they stay out of the tooltip.
+    const visible = params.filter((p) => typeof p.value?.[1] === "number" && !p.seriesId?.startsWith("__"));
     if (visible.length === 0) return "";
-    const header = visible[0]?.axisValueLabel ?? "";
+    const header = formatPeriod((visible[0].value as [string, number])[0], cadence);
     const rows = visible
       .map((p) => {
         const value = (p.value as [string, number])[1];
         const isForecast = typeof p.seriesId === "string" && p.seriesId.endsWith(FORECAST_ID_SUFFIX);
         const label = isForecast ? `${p.seriesName} (projected)` : p.seriesName;
-        return `<div>${p.marker ?? ""}${label}: <b>${formatValue(value)}</b></div>`;
+        return `<div>${p.marker ?? ""}${label}: <b>${format(value)}</b></div>`;
       })
       .join("");
     return `<div style="font-weight:600;margin-bottom:2px;">${header}</div>${rows}`;
   };
 }
 
-function baseOption(mode: ChartMode, tooltipFormat: (value: number) => string): EChartsOption {
+function baseOption(mode: ChartMode, unit: Unit, axisName?: string): EChartsOption {
   const textColor = mode === "dark" ? "#ffffff" : "#0b0b0b";
   const muted = MUTED_TEXT[mode];
   const grid = GRIDLINE[mode];
@@ -84,7 +130,7 @@ function baseOption(mode: ChartMode, tooltipFormat: (value: number) => string): 
       borderColor: grid,
       textStyle: { color: textColor, fontFamily: FONT_FAMILY },
       axisPointer: { type: "cross", label: { backgroundColor: mode === "dark" ? "#202020" : "#ffffff" } },
-      formatter: axisTooltipFormatter(tooltipFormat),
+      formatter: axisTooltipFormatter(unit),
     },
     // "scroll" keeps the legend to a single row (paging with </> controls
     // once it overflows) instead of wrapping onto a second line — a
@@ -114,8 +160,8 @@ function baseOption(mode: ChartMode, tooltipFormat: (value: number) => string): 
     // no visible chrome; the "slider" below it is the discoverable control —
     // most of this site's history is decades of monthly data, so a reader
     // who wants "just the last year or two" needs both a quick gesture and
-    // something to actually see and drag. Left off basketTreemap, whose own
-    // option this file builds separately (a treemap has no time axis).
+    // something to actually see and drag. The treemap has no
+    // time axis and builds its own option.
     dataZoom: [
       { type: "inside", xAxisIndex: 0 },
       {
@@ -135,401 +181,148 @@ function baseOption(mode: ChartMode, tooltipFormat: (value: number) => string): 
     ],
     yAxis: {
       type: "value",
-      axisLabel: { color: muted, formatter: "{value}%" },
+      name: axisName,
+      nameGap: 44,
+      nameLocation: "middle",
+      axisLabel: { color: muted, formatter: UNITS[unit].axis },
       axisLine: { show: false },
       splitLine: { lineStyle: { color: grid } },
     },
   };
 }
 
-function toTimeSeries(points: { ds: string; y: number }[]): [string, number][] {
-  return points.map((p) => [p.ds, p.y]);
-}
-
-/** Prepends the last real point as a "bridge" so a dashed forecast series
- * connects to the real one with no visual gap at the actual/forecast
- * boundary — without it, ECharts draws the dashed line starting only at
- * the first forecast date, leaving a blank stretch between the two.
- */
-function toForecastTimeSeries(actual: SeriesPoint[], points: ForecastPoint[]): [string, number][] {
-  const bridge: [string, number][] = actual.length > 0 ? [[actual[actual.length - 1].ds, actual[actual.length - 1].y]] : [];
-  return [...bridge, ...points.map((p) => [p.ds, p.yhat] as [string, number])];
-}
-
-/**
- * A shaded confidence band around a forecast line: an invisible
- * lower-bound series (`lo`) with an area-only delta series (`hi - lo`)
- * stacked on top of it, so the visible fill spans exactly [lo, hi] at
- * every date — showing a forecast's own uncertainty rather than a single
- * point estimate that reads as more certain than it is. No-ops (returns
- * `[]`) wherever a point carries no interval. The total uses the
- * separate fan-chart renderer below.
- */
-function toForecastBandSeries(actual: SeriesPoint[], points: ForecastPoint[], color: string): SeriesOption[] {
-  const withInterval = points.filter((p): p is ForecastPoint & { lo: number; hi: number } => p.lo != null && p.hi != null);
-  if (withInterval.length === 0) return [];
-
-  const bridge = actual.length > 0 ? actual[actual.length - 1] : undefined;
-  const lowerData: [string, number][] = bridge ? [[bridge.ds, bridge.y]] : [];
-  const deltaData: [string, number][] = bridge ? [[bridge.ds, 0]] : [];
-  for (const p of withInterval) {
-    lowerData.push([p.ds, p.lo]);
-    deltaData.push([p.ds, p.hi - p.lo]);
-  }
-
-  const bandLabel = forecast.level != null ? `${forecast.level}% interval` : "Projected interval";
-  const shared = { type: "line" as const, stack: "forecast-interval", showSymbol: false, silent: true, tooltip: { show: false } };
-
-  return [
-    { ...shared, id: "__interval-lower", name: "__interval-lower", data: lowerData, lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } },
-    {
-      ...shared,
-      id: "__interval-band",
-      name: bandLabel,
-      data: deltaData,
+/** Prediction intervals as nested shaded bands: for each level an invisible
+ * lower-bound series with an area-only `hi - lo` series stacked on it, so the
+ * fill spans exactly [lo, hi]. That needs stackStrategy "all": the default only
+ * stacks values of the same sign, so a negative `lo` would be ignored. Each level has its own stack id so they do not
+ * sum, and wider levels are fainter, the usual fan-chart convention. */
+function bandSeries({ points, bands, color }: Projection, mode: ChartMode): SeriesOption[] {
+  const [origin] = points;
+  return bands.flatMap(({ level, points: interval }, i): SeriesOption[] => {
+    const opacity = bands.length > 1 ? 0.3 - (0.2 * i) / (bands.length - 1) : 0.2;
+    const shared = {
+      type: "line" as const,
+      stack: `band-${level}`,
+      stackStrategy: "all" as const,
+      showSymbol: false,
+      silent: true,
+      tooltip: { show: false },
       lineStyle: { opacity: 0 },
-      areaStyle: { color, opacity: 0.15 },
-      itemStyle: { color, opacity: 0.15 },
-    },
-  ];
-}
-
-/**
- * A "fan" of nested confidence bands — several `toForecastBandSeries`-style
- * stacked [lower, delta] pairs, one per level in each point's `bands`
- * array, each on its own independent stack id (so the levels don't sum
- * into each other) with *decreasing* opacity as the level widens: the
- * narrow, more-likely band reads as the most solid, the widest band the
- * faintest — the standard fan-chart convention (e.g. the Bank of
- * England's own Monetary Policy Report fan charts). Points without a
- * `bands` array are skipped; returns `[]` entirely if none carry one
- * (e.g. a forecast without published prediction bands).
- */
-function toForecastFanSeries(actual: SeriesPoint[], points: ForecastPoint[], color: string): SeriesOption[] {
-  const withBands = points.filter((p): p is ForecastPoint & { bands: ForecastBand[] } => !!p.bands && p.bands.length > 0);
-  if (withBands.length === 0) return [];
-
-  const levels = Array.from(new Set(withBands.flatMap((p) => p.bands.map((b) => b.level)))).sort((a, b) => a - b);
-  const bridge = actual.length > 0 ? actual[actual.length - 1] : undefined;
-  const maxOpacity = 0.3;
-  const minOpacity = 0.1;
-
-  const series: SeriesOption[] = [];
-  levels.forEach((level, i) => {
-    const lowerData: [string, number][] = bridge ? [[bridge.ds, bridge.y]] : [];
-    const deltaData: [string, number][] = bridge ? [[bridge.ds, 0]] : [];
-    for (const p of withBands) {
-      const band = p.bands.find((b) => b.level === level);
-      if (!band) continue;
-      lowerData.push([p.ds, band.lo]);
-      deltaData.push([p.ds, band.hi - band.lo]);
-    }
-
-    const opacity = levels.length > 1 ? maxOpacity - i * ((maxOpacity - minOpacity) / (levels.length - 1)) : maxOpacity;
-    const shared = { type: "line" as const, stack: `fan-${level}`, showSymbol: false, silent: true, tooltip: { show: false } };
-    series.push(
-      { ...shared, id: `__fan-lower-${level}`, name: `__fan-lower-${level}`, data: lowerData, lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 } },
+    };
+    return [
       {
         ...shared,
-        id: `__fan-band-${level}`,
-        name: `${level}% interval`,
-        data: deltaData,
-        lineStyle: { opacity: 0 },
-        areaStyle: { color, opacity },
-        itemStyle: { color, opacity },
+        id: `__band-lower-${level}`,
+        name: `__band-lower-${level}`,
+        data: [origin, ...interval.map(([ds, lo]): Point => [ds, lo])],
+        areaStyle: { opacity: 0 },
       },
-    );
-  });
-  return series;
-}
-
-/** The earliest and latest date across every series in a built chart
- * option — used to turn a relative preset ("last 5 years") into the
- * absolute `startValue`/`endValue` a dataZoom action needs, generically,
- * without each chart kind having to know its own date range. `undefined`
- * only for a chart with no time-series data at all (basketTreemap, which
- * never calls this).
- */
-export function seriesDateBounds(option: EChartsOption): { min: number; max: number } | undefined {
-  const seriesList = Array.isArray(option.series) ? option.series : option.series ? [option.series] : [];
-  let min = Infinity;
-  let max = -Infinity;
-  for (const s of seriesList) {
-    const data = (s as SeriesOption).data;
-    if (!Array.isArray(data)) continue;
-    for (const point of data) {
-      if (!Array.isArray(point)) continue;
-      const t = new Date(point[0] as string).getTime();
-      if (Number.isNaN(t)) continue;
-      if (t < min) min = t;
-      if (t > max) max = t;
-    }
-  }
-  return Number.isFinite(min) && Number.isFinite(max) ? { min, max } : undefined;
-}
-
-/**
- * Aligns every child's series onto the union of all dates that appear in
- * any of them, filling 0 wherever one child has no observation at a date
- * another does. Sub-categories are introduced/retired at different times
- * (e.g. a division's newer sub-category may only start in the late 1990s
- * while its siblings go back to the 1980s) — without this, ECharts'
- * stacking simply omits a missing child at a given date rather than
- * treating it as zero, which tears a visible gap through the stack
- * (rather than a clean "hadn't been split out yet" step to zero). Only
- * correct for stacking additive series (weights, ppt contributions) —
- * never use this to fill a rate series, where "no data" and "0%" mean
- * very different things.
- */
-function alignedForStacking(children: ChildSeries[]): [string, number][][] {
-  const pointsByChild = children.map((c) => seriesFor(c.uniqueId));
-  const allDates = Array.from(new Set(pointsByChild.flatMap((pts) => pts.map((p) => p.ds)))).sort();
-  return pointsByChild.map((pts) => {
-    const byDate = new Map(pts.map((p) => [p.ds, p.y]));
-    return allDates.map((d) => [d, byDate.get(d) ?? 0] as [string, number]);
+      {
+        ...shared,
+        id: `__band-${level}`,
+        name: `${level}% interval`,
+        data: [[origin[0], 0], ...interval.map(([ds, lo, hi]): Point => [ds, hi - lo])],
+        areaStyle: { color: color[mode], opacity },
+        itemStyle: { color: color[mode], opacity },
+      },
+    ];
   });
 }
 
-export function headlineChart(mode: ChartMode): EChartsOption {
-  const base = baseOption(mode, (v) => formatPercent(v, 1));
-  const series: SeriesOption[] = registry.headline.map((source) => ({
+function linesOption(spec: Extract<ChartSpec, { kind: "lines" }>, mode: ChartMode): EChartsOption {
+  const base = baseOption(mode, spec.unit, spec.axisName);
+  const series: SeriesOption[] = spec.series.map(({ name, color, points, href }) => ({
     type: "line",
-    name: source.name,
-    data: toTimeSeries(seriesFor(source.unique_id)),
-    showSymbol: false,
-    lineStyle: { width: 2, color: source.unique_id === "GB.CPI" ? HEADLINE_COLOR[mode] : "#898781" },
-    itemStyle: { color: source.unique_id === "GB.CPI" ? HEADLINE_COLOR[mode] : "#898781" },
+    name,
+    data: points,
+    showSymbol: spec.shape === "step",
+    symbolSize: 6,
+    step: spec.shape === "step" ? "end" : undefined,
+    lineStyle: { width: spec.series.length > 2 ? 1.5 : 2, color: color[mode] },
+    itemStyle: { color: color[mode] },
+    areaStyle: spec.shape === "area" ? { color: color[mode], opacity: 0.85 } : undefined,
+    emphasis: href ? { focus: "series", lineStyle: { width: 3 } } : undefined,
   }));
 
-  // Only GB.CPI gets a projection — the reconciliation hierarchy is built
-  // from CPI-consistent division contributions, with no basis for CPIH's
-  // owner-occupier housing cost treatment.
-  const actualCpi = seriesFor("GB.CPI");
-  const projected = hasForecast() ? forecastFor(forecast.totalUniqueId) : [];
-  if (projected.length > 0) {
-    series.push({
-      type: "line",
-      // No FORECAST_ID_SUFFIX id here — the tooltip formatter appends
-      // "(projected)" for series marked that way, which would double up
-      // with this series' own already-descriptive name.
-      name: "CPI (projected)",
-      data: toForecastTimeSeries(actualCpi, projected),
-      showSymbol: false,
-      lineStyle: { width: 2, color: HEADLINE_COLOR[mode], type: "dashed", opacity: FORECAST_OPACITY },
-      itemStyle: { color: HEADLINE_COLOR[mode], opacity: FORECAST_OPACITY },
-    });
-    // Render the total's published prediction bands when available.
-    series.push(...toForecastFanSeries(actualCpi, projected, HEADLINE_COLOR[mode]));
-  }
-
-  return {
-    ...base,
-    legend: { ...base.legend, data: series.map((s) => s.name as string).filter((name) => !name.startsWith("__")) },
-    series,
-  };
-}
-
-/**
- * The 12 top-level divisions each already have their own validated,
- * CVD-checked hue — those stay exactly as assigned. But a division or
- * subdivision's own sub-categories (e.g. Transport's 07.1/07.2/07.3) all
- * share one hue via `subdivisionColor` (inherited from their common
- * top-level division), so plotted together they're indistinguishable.
- * When every entry in a set shares the same top-level division, spread
- * them across a same-hue lightness ramp instead — still reads as
- * "Transport", but each sibling gets a distinct shade.
- */
-function colorsFor(children: ChildSeries[], mode: ChartMode): string[] {
-  const topLevels = new Set(children.map((c) => c.coicop.split(".")[0]));
-  if (topLevels.size <= 1 && children.length > 1) {
-    return children.map((c, i) => childColor(c.coicop, i, children.length, mode));
-  }
-  return children.map((c) => subdivisionColor(c.coicop, mode));
-}
-
-/**
- * A set of children's series stacked as a filled area chart — valid for
- * anything additive (ppt contributions, which ONS pre-weights to sum to
- * the parent's own rate; basket weights, which are per-mille shares of one
- * total). Never feed a set of independent rates/percentages into this —
- * see `multiLineChildrenChart` for those.
- */
-function stackedChildrenChart(
-  children: ChildSeries[],
-  mode: ChartMode,
-  yAxisName: string,
-  yAxisFormatter: string,
-  tooltipFormat: (value: number) => string,
-): EChartsOption {
-  const base = baseOption(mode, tooltipFormat);
-  const colors = colorsFor(children, mode);
-  const aligned = alignedForStacking(children);
-  const series: SeriesOption[] = children.map((child, i) => {
-    const color = colors[i];
-    return {
-      type: "line",
-      name: child.name,
-      data: aligned[i],
-      stack: "children",
-      showSymbol: false,
-      lineStyle: { width: 0.5, color },
-      itemStyle: { color },
-      areaStyle: { color, opacity: 1 },
-      emphasis: { focus: "series" },
-    };
-  });
-
-  // A separate stack id ("children-forecast", not "children") for the
-  // dashed continuation — putting it in the same stack as the real series
-  // would double-count the one date they share (the bridge point sits at
-  // the same x-date as the real series' own last point, and ECharts sums
-  // every series sharing a stack id at each x-value). With its own stack
-  // id, this stack's own total at the bridge date equals the real stack's
-  // total there anyway (every child's bridge value is just its own last
-  // real value), so the two visually align without ECharts ever summing
-  // across both groups. An uncovered child simply gets no forecast series.
-  // Named identically to its real counterpart (not "X (projected)") so
-  // the two share one legend entry — 12 divisions already fill the legend;
-  // doubling it with near-duplicate names would just be clutter.
-  if (hasForecast()) {
-    children.forEach((child, i) => {
-      if (!forecast.coverage.included.includes(child.uniqueId)) return;
-      const points = forecastFor(child.uniqueId);
-      if (points.length === 0) return;
-      const color = colors[i];
-      series.push({
+  if (spec.projection) {
+    const { name, color, points } = spec.projection;
+    series.push(
+      {
         type: "line",
-        id: `${child.uniqueId}${FORECAST_ID_SUFFIX}`,
-        name: child.name,
-        data: toForecastTimeSeries(seriesFor(child.uniqueId), points),
-        stack: "children-forecast",
+        name,
+        data: points,
         showSymbol: false,
-        lineStyle: { width: 0.5, color, type: "dashed", opacity: FORECAST_OPACITY },
-        itemStyle: { color, opacity: FORECAST_OPACITY },
-        emphasis: { focus: "series" },
-      });
-    });
+        z: 4,
+        lineStyle: { width: 2, color: color[mode], type: "dashed", opacity: FORECAST_OPACITY },
+        itemStyle: { color: color[mode], opacity: FORECAST_OPACITY },
+      },
+      ...bandSeries(spec.projection, mode),
+    );
   }
 
   return {
     ...base,
-    yAxis: {
-      ...base.yAxis,
-      name: yAxisName,
-      nameGap: 40,
-      nameLocation: "middle",
-      axisLabel: { color: MUTED_TEXT[mode], formatter: yAxisFormatter },
+    legend: {
+      ...base.legend,
+      // A lone series is named by the chart's own heading.
+      show: series.length > 1,
+      data: series.map((s) => s.name as string).filter((name) => !name.startsWith("__")),
     },
     series,
   };
 }
 
-/**
- * The same set of children as separate (non-stacked) lines — the correct
- * shape for comparing independent rates of change, where stacking would
- * produce a number with no real meaning.
- */
-function multiLineChildrenChart(
-  children: ChildSeries[],
-  mode: ChartMode,
-  yAxisName: string,
-  yAxisFormatter: string,
-  tooltipFormat: (value: number) => string,
-): EChartsOption {
-  const base = baseOption(mode, tooltipFormat);
-  const colors = colorsFor(children, mode);
-  const series: SeriesOption[] = children.map((child, i) => {
-    const color = colors[i];
-    return {
-      type: "line",
-      name: child.name,
-      data: toTimeSeries(seriesFor(child.uniqueId)),
-      showSymbol: false,
-      lineStyle: { width: 1.5, color },
-      itemStyle: { color },
-      emphasis: { focus: "series", lineStyle: { width: 3 } },
-    };
-  });
-
+function stackOption(spec: Extract<ChartSpec, { kind: "stack" }>, mode: ChartMode): EChartsOption {
+  const zip = (dates: string[], values: number[]) => dates.map((ds, i): Point => [ds, values[i]]);
   return {
-    ...base,
-    yAxis: {
-      ...base.yAxis,
-      name: yAxisName,
-      nameGap: 40,
-      nameLocation: "middle",
-      axisLabel: { color: MUTED_TEXT[mode], formatter: yAxisFormatter },
-    },
-    series,
+    ...baseOption(mode, spec.unit, spec.axisName),
+    series: [
+      ...spec.members.map(
+        ({ name, color, values }): SeriesOption => ({
+          type: "line",
+          name,
+          data: zip(spec.dates, values),
+          stack: "actual",
+          showSymbol: false,
+          lineStyle: { width: 0.5, color: color[mode] },
+          itemStyle: { color: color[mode] },
+          areaStyle: { color: color[mode], opacity: 1 },
+          emphasis: { focus: "series" },
+        }),
+      ),
+      // Its own stack id: both start at the last actual month, and ECharts
+      // sums everything that shares a stack at a date.
+      ...spec.members.flatMap(({ name, color, projected }, i): SeriesOption[] =>
+        projected
+          ? [
+              {
+                type: "line",
+                id: `${i}${FORECAST_ID_SUFFIX}`,
+                name,
+                data: zip(spec.projectedDates, projected),
+                stack: "projected",
+                showSymbol: false,
+                lineStyle: { width: 0.5, color: color[mode], type: "dashed", opacity: FORECAST_OPACITY },
+                itemStyle: { color: color[mode], opacity: FORECAST_OPACITY },
+                areaStyle: { color: color[mode], opacity: 0.35 },
+                emphasis: { focus: "series" },
+              },
+            ]
+          : [],
+      ),
+    ],
   };
 }
 
-/** The stack's own top edge already *is* the total (these are ONS's
- * published components, not reconstructed) — an extra headline overlay
- * line here reads as a second, competing total rather than a useful
- * cross-check, especially where a division's contribution isn't
- * discovered yet. The Headline page is the place for the CPI/CPIH trend
- * on its own.
- */
-export function contributorsChart(mode: ChartMode): EChartsOption {
-  return stackedChildrenChart(topLevelContributionChildren(), mode, "Percentage points", "{value}%", (v) => formatPercent(v, 2));
-}
-
-/** Stacked basket-weight-over-time chart for any set of children — the 12
- * divisions at the top level, or a division/subdivision's own
- * sub-categories further down. Weights are additive, so this is valid at
- * every level, unlike the rate chart below.
- */
-export function stackedWeightChart(children: ChildSeries[], mode: ChartMode): EChartsOption {
-  return stackedChildrenChart(children, mode, "Basket weight (‰)", "{value}", formatWeight);
-}
-
-/** Multi-line 12-month-rate comparison for any set of children — never
- * stacked, since each is an independent rate of change rather than a
- * pre-weighted contribution (see `childRateSeriesOf`'s doc comment).
- */
-export function multiLineRateChart(children: ChildSeries[], mode: ChartMode): EChartsOption {
-  return multiLineChildrenChart(children, mode, "12-month rate", "{value}%", (v) => formatPercent(v, 1));
-}
-
-interface TreemapNode {
-  name: string;
-  value: number;
-  coicop: string;
-  itemStyle: { color: string };
-  children?: TreemapNode[];
-}
-
-/** Builds one treemap node and, recursively, every descendant the data
- * actually has — however deep that goes (most divisions bottom out at the
- * group level; Transport and Food go a class deeper). A leaf naturally has
- * no `children` key, which both ECharts (nothing to zoom into) and the
- * click handler (nowhere deeper to go, so navigate to the page instead)
- * read as "this is as far as it goes".
- */
-function buildTreemapNode(coicop: string, name: string, uniqueId: string, color: string, mode: ChartMode): TreemapNode {
-  const points = seriesFor(uniqueId);
-  // Rounded here (not at render time) so the plain "{c}‰" built-in label
-  // token shows a clean one-decimal figure without a custom formatter.
-  const value = points.length > 0 ? Math.round(points[points.length - 1].y * 10) / 10 : 0;
-  const kids = childWeightSeriesOf(coicop);
-  const node: TreemapNode = { name, value, coicop, itemStyle: { color } };
-  if (kids.length > 0) {
-    node.children = kids.map((k, i) => buildTreemapNode(k.coicop, k.name, k.uniqueId, childColor(k.coicop, i, kids.length, mode), mode));
-  }
-  return node;
-}
-
-export function basketTreemap(mode: ChartMode): EChartsOption {
+function treemapOption(nodes: TreemapNode[], mode: ChartMode): EChartsOption {
   const textColor = mode === "dark" ? "#ffffff" : "#0b0b0b";
   const muted = MUTED_TEXT[mode];
-  const divisions = weightsSorted().filter((w) => w.coicop);
-
-  const data: TreemapNode[] = divisions.map((d) =>
-    buildTreemapNode(d.coicop as string, d.division_name ?? d.name, d.unique_id, divisionColor(d.coicop as string, mode), mode),
-  );
-
   const accent = mode === "dark" ? "#6fa8ec" : "#2a78d6";
+  const colored = ({ color, children, ...node }: TreemapNode): object => ({
+    ...node,
+    itemStyle: { color: color[mode] },
+    children: children?.map(colored),
+  });
 
   return {
     backgroundColor: CHART_SURFACE[mode],
@@ -545,9 +338,8 @@ export function basketTreemap(mode: ChartMode): EChartsOption {
       borderColor: GRIDLINE[mode],
       textStyle: { color: textColor, fontFamily: FONT_FAMILY },
       formatter: (params) => {
-        const p = params as { name: string; value: number; data?: TreemapNode };
-        const coicop = p.data?.coicop;
-        const href = coicop ? `/${coicop.includes(".") ? "subdivision" : "division"}/${coicop}` : null;
+        const p = params as { name: string; value: number; data?: { href?: string } };
+        const href = p.data?.href;
         const link = href
           ? `<div style="margin-top:4px"><a href="${href}" style="color:${accent};font-weight:600;">View page &rarr;</a></div>`
           : "";
@@ -609,7 +401,7 @@ export function basketTreemap(mode: ChartMode): EChartsOption {
           textShadowColor: "rgba(0, 0, 0, 0.45)",
           textShadowBlur: 6,
           // Built-in tokens ({b} name, {c} value — value is pre-rounded in
-          // buildTreemapNode) instead of a custom rich-text formatter: a
+          // chartSpec.ts) instead of a custom rich-text formatter: a
           // richer per-line style map didn't reliably apply here, and a
           // plain centered two-line label reads cleaner anyway.
           formatter: "{b}\n{c}‰",
@@ -624,104 +416,28 @@ export function basketTreemap(mode: ChartMode): EChartsOption {
           { itemStyle: { gapWidth: 1 } },
           { itemStyle: { gapWidth: 1 } },
         ],
-        data,
+        data: nodes.map(colored),
       },
     ],
   };
 }
 
-/** A single COICOP series as its own chart — "area" for a rate/contribution
- * (continuously varying, % on the axis), "step" for a weight (only changes
- * at ONS's Jan/Feb rebasing, plain number on the axis). Division and
- * subdivision pages both use this; only the source lookup and color differ.
- */
-function singleSeriesChart(
-  source: SeriesSource | undefined,
-  coicop: string,
-  color: string,
-  mode: ChartMode,
-  yAxisName: string,
-  variant: "area" | "step",
-  tooltipFormat: (value: number) => string,
-  forecastPoints: ForecastPoint[] = [],
-): EChartsOption {
-  const base = baseOption(mode, tooltipFormat);
-  const name = source?.division_name ?? coicop;
-  const actual = source ? seriesFor(source.unique_id) : [];
-  const data = toTimeSeries(actual);
-  const line: SeriesOption =
-    variant === "area"
-      ? { type: "line", name, data, showSymbol: false, lineStyle: { width: 2, color }, itemStyle: { color }, areaStyle: { color, opacity: 0.85 } }
-      : { type: "line", name, data, step: "end", showSymbol: true, symbolSize: 6, lineStyle: { width: 2, color }, itemStyle: { color } };
+/** Where a time chart starts, where its published data ends, and where it ends
+ * including any projection. */
+export function timeSpan(spec: Exclude<ChartSpec, { kind: "treemap" }>): { first: string; lastActual: string; last: string } {
+  const actual = (spec.kind === "stack" ? spec.dates : spec.series.flatMap((s) => s.points.map(([ds]) => ds))).toSorted();
+  const projected = spec.kind === "stack" ? spec.projectedDates : (spec.projection?.points.map(([ds]) => ds) ?? []);
+  const lastActual = actual[actual.length - 1];
+  return { first: actual[0], lastActual, last: [lastActual, ...projected].toSorted().at(-1) as string };
+}
 
-  const series: SeriesOption[] = [line];
-  if (forecastPoints.length > 0) {
-    series.push({
-      type: "line",
-      name: "Projected",
-      data: toForecastTimeSeries(actual, forecastPoints),
-      showSymbol: false,
-      lineStyle: { width: 2, color, type: "dashed", opacity: FORECAST_OPACITY },
-      itemStyle: { color, opacity: FORECAST_OPACITY },
-    });
-    series.push(...toForecastBandSeries(actual, forecastPoints, color));
+export function chartOption(spec: ChartSpec, mode: ChartMode): EChartsOption {
+  switch (spec.kind) {
+    case "lines":
+      return linesOption(spec, mode);
+    case "stack":
+      return stackOption(spec, mode);
+    case "treemap":
+      return treemapOption(spec.nodes, mode);
   }
-
-  return {
-    ...base,
-    // Unconditionally hidden otherwise (a single series names itself in
-    // the chart's own heading) — shown only once a forecast series joins,
-    // so actual vs. projected (and the interval band, if any) is labeled.
-    legend: {
-      ...base.legend,
-      show: forecastPoints.length > 0,
-      data: series.map((s) => s.name as string).filter((n) => !n.startsWith("__")),
-    },
-    yAxis: {
-      ...base.yAxis,
-      name: yAxisName,
-      nameGap: 32,
-      nameLocation: "middle",
-      axisLabel: { color: MUTED_TEXT[mode], formatter: variant === "area" ? "{value}%" : "{value}" },
-    },
-    series,
-  };
-}
-
-export function divisionContributionChart(coicop: string, mode: ChartMode): EChartsOption {
-  const source = divisionByCoicop(coicop);
-  const covered = hasForecast() && !!source && forecast.coverage.included.includes(source.unique_id);
-  const forecastPoints = covered && source ? forecastFor(source.unique_id) : [];
-  return singleSeriesChart(
-    source,
-    coicop,
-    divisionColor(coicop, mode),
-    mode,
-    "Contribution to headline CPI (ppt)",
-    "area",
-    (v) => formatPercent(v, 2),
-    forecastPoints,
-  );
-}
-
-export function divisionWeightChart(coicop: string, mode: ChartMode): EChartsOption {
-  return singleSeriesChart(weightByCoicop(coicop), coicop, divisionColor(coicop, mode), mode, "Basket weight (‰)", "step", formatWeight);
-}
-
-export function subdivisionRateChart(coicop: string, mode: ChartMode): EChartsOption {
-  return singleSeriesChart(subdivisionByCoicop(coicop), coicop, subdivisionColor(coicop, mode), mode, "12-month rate", "area", (v) =>
-    formatPercent(v, 1),
-  );
-}
-
-export function subdivisionWeightChart(coicop: string, mode: ChartMode): EChartsOption {
-  return singleSeriesChart(
-    subdivisionWeightByCoicop(coicop),
-    coicop,
-    subdivisionColor(coicop, mode),
-    mode,
-    "Basket weight (‰)",
-    "step",
-    formatWeight,
-  );
 }

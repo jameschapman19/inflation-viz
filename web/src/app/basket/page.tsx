@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Chart } from "@/components/Chart";
+import { basketSpec } from "@/lib/chartSpec";
 import { divisionColor } from "@/lib/colors";
 import { latestWeights } from "@/lib/data";
 import { formatDecimal } from "@/lib/format";
@@ -20,7 +21,7 @@ export default function BasketPage() {
       </section>
 
       <section className="chart-section">
-        <Chart chart="basket" />
+        <Chart spec={basketSpec()} />
       </section>
       <p className="muted" style={{ marginTop: -14 }}>
         Click a segment to see that division on its own.
