@@ -1,12 +1,11 @@
 /**
  * Single shared division color mapping, reused by every chart on the site.
  *
- * Ported from `src/inflation_viz/colors.py` — that's the canonical source
- * (validated with the data-viz skill's `validate_palette.js`: all 12 hues
- * clear the adjacent-pair CVD (deltaE >= 8) and normal-vision (deltaE >= 15)
- * floors in both light and dark mode). Keep the two in sync by hand; this
- * mirrors how inflation-forecast deliberately duplicates rather than
- * imports across the Python/TS boundary.
+ * All 12 hues clear the adjacent-pair CVD (deltaE >= 8) and normal-vision
+ * (deltaE >= 15) floors in both light and dark mode. Three light-mode hues
+ * (CP03, CP04, CP05) sit below 3:1 contrast against the chart surface, so
+ * every chart also carries a legend and hover labels: identity is never
+ * color alone.
  *
  * Do not add a per-chart color scale anywhere else in the codebase — import
  * DIVISION_COLORS (or the CSS custom properties in globals.css, generated
@@ -38,7 +37,7 @@ export const DIVISION_COLORS: Record<string, DivisionColor> = {
 
 export const HEADLINE_COLOR: DivisionColor = { light: "#0b0b0b", dark: "#ffffff" };
 
-// Chart chrome, from the data-viz skill's reference palette.
+// Chart chrome.
 export const CHART_SURFACE: DivisionColor = { light: "#fcfcfb", dark: "#1a1a19" };
 export const GRIDLINE: DivisionColor = { light: "#e1e0d9", dark: "#2c2c2a" };
 // The same gray reads fine on the near-black dark surface (~5.9:1) but
